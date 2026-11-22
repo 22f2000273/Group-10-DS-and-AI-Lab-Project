@@ -1,0 +1,8 @@
+# Large working caches — stay on the server, never committed
+*.pt
+**/pred_cache/
+**/toy_runs/
+**/toy_data/
+# Python bytecode
+__pycache__/
+*.pyc

@@ -1,0 +1,14 @@
+PHASE 5 — statistics (bootstrap B=1000, paired cluster resampling)
+
+Sensitivity to an intervention, not proof of cause.
+
+Seed spread whu in-domain IoU: mean 0.8586 ± 0.0097 (n=3)
+Seed spread inria in-domain IoU: mean 0.7169 ± 0.0001 (n=3)
+Seed spread mass in-domain IoU: mean 0.6601 ± 0.0074 (n=3)
+
+'clear' = bootstrap CI of delta excludes 0 AND |delta| > 2x seed std (seed std from in-domain IoU across seeds; one seed per condition row => bootstrap rule dominates).
+
+Mass-test warning: 40 tiles / 10 source images → all Mass-test CIs are wide.
+
+Conclusion rows: 18
+Sensitivity to an intervention, not proof of cause.

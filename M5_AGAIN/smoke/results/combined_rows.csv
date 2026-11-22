@@ -1,0 +1,3 @@
+train_set,seed,test_set,factor,variant,param,value,n_tiles,subset,iou,f1,precision,recall,tp,fp,fn
+whu,42,mass,combined,both,strength,0.7,4,1,0.5782574459,0.7327796202,1.0000000000,0.5782574459,12484,0,9105
+inria,42,mass,combined,both,strength,0.7,4,1,0.1092222891,0.1969348979,1.0000000000,0.1092222891,2358,0,19231

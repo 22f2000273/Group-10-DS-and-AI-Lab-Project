@@ -1,0 +1,12 @@
+[dry_run] forcing tiny settings: max 8 tiles/split, 2 epochs, batch 2, crop 256
+Device: cuda (NVIDIA L40S)
+params: 31,037,633
+train tiles: 8, validation tiles: 4
+epoch 1/2 | step 4 | train_loss 1.5223 | val_loss 1.5098 | val_IoU 0.0000 | val_F1 0.0000 | lr 1.00e-03 | 6.4s
+  -> best.pt saved (val IoU 0.0000)
+epoch 2/2 | step 8 | train_loss 1.3183 | val_loss 1.3704 | val_IoU 0.9915 | val_F1 0.9957 | lr 1.00e-03 | 0.2s
+  -> best.pt saved (val IoU 0.9915)
+TEST whu: IoU 0.9670 F1 0.9832 (n=4 tiles)
+TEST inria: IoU 0.9931 F1 0.9965 (n=4 tiles)
+TEST mass: IoU 0.9930 F1 0.9965 (n=4 tiles)
+results.json written to M5_AGAIN/smoke/toy_runs/unet_inria_seed42/results.json

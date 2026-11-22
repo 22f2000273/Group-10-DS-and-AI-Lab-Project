@@ -1,0 +1,20 @@
+| train | seed | test | variant | param | value | subset | n_tiles | iou | iou_95ci | precision | recall |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| whu | 42 | whu | rescale | gsd | 1.0 | 1 | 4 | 0.7788 | n/a | 0.7788 | 1.0000 |
+| whu | 42 | whu | roundtrip | gsd | 1.0 | 1 | 4 | 0.8937 | n/a | 0.8938 | 0.9999 |
+| whu | 42 | inria | rescale | gsd | 1.0 | 1 | 4 | 0.8612 | n/a | 0.8635 | 0.9969 |
+| whu | 42 | inria | roundtrip | gsd | 1.0 | 1 | 4 | 0.9306 | n/a | 0.9309 | 0.9996 |
+| whu | 42 | mass | rescale | gsd | 1.0 | 1 | 4 | 0.9167 | n/a | 0.9273 | 0.9877 |
+| whu | 42 | mass | roundtrip | gsd | 1.0 | 1 | 4 | 0.9649 | n/a | 0.9671 | 0.9976 |
+| inria | 42 | whu | rescale | gsd | 1.0 | 1 | 4 | 0.8908 | n/a | 0.8964 | 0.9930 |
+| inria | 42 | whu | roundtrip | gsd | 1.0 | 1 | 4 | 0.9467 | n/a | 0.9479 | 0.9986 |
+| inria | 42 | inria | rescale | gsd | 1.0 | 1 | 4 | 0.9293 | n/a | 0.9446 | 0.9828 |
+| inria | 42 | inria | roundtrip | gsd | 1.0 | 1 | 4 | 0.9755 | n/a | 0.9794 | 0.9959 |
+| inria | 42 | mass | rescale | gsd | 1.0 | 1 | 4 | 0.9463 | n/a | 0.9786 | 0.9663 |
+| inria | 42 | mass | roundtrip | gsd | 1.0 | 1 | 4 | 0.9799 | n/a | 0.9948 | 0.9849 |
+| mass | 42 | whu | rescale | gsd | 1.0 | 1 | 4 | 0.9208 | n/a | 0.9410 | 0.9772 |
+| mass | 42 | whu | roundtrip | gsd | 1.0 | 1 | 4 | 0.9630 | n/a | 0.9662 | 0.9966 |
+| mass | 42 | inria | rescale | gsd | 1.0 | 1 | 4 | 0.9100 | n/a | 0.9735 | 0.9331 |
+| mass | 42 | inria | roundtrip | gsd | 1.0 | 1 | 4 | 0.9796 | n/a | 0.9972 | 0.9823 |
+| mass | 42 | mass | rescale | gsd | 1.0 | 1 | 4 | 0.9010 | n/a | 0.9909 | 0.9086 |
+| mass | 42 | mass | roundtrip | gsd | 1.0 | 1 | 4 | 0.9626 | n/a | 0.9988 | 0.9636 |

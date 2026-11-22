@@ -1,0 +1,12 @@
+PHASE 5 — statistics (bootstrap B=20, paired cluster resampling)
+
+Sensitivity to an intervention, not proof of cause.
+
+Only one seed for whu in-domain IoU (0.9232) — bootstrap rule only
+Only one seed for inria in-domain IoU (0.9931) — bootstrap rule only
+Only one seed for mass in-domain IoU (0.9780) — bootstrap rule only
+
+Mass-test warning: 40 tiles / 10 source images → all Mass-test CIs are wide.
+
+Conclusion rows: 6
+Sensitivity to an intervention, not proof of cause.

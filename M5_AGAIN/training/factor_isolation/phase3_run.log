@@ -1,0 +1,84 @@
+appearance sweeps
+  sweep inria->whu done
+  sweep inria->inria done
+  sweep inria->mass done
+  sweep mass->whu done
+  sweep mass->inria done
+  sweep mass->mass done
+  sweep whu->whu done
+  sweep whu->inria done
+  sweep whu->mass done
+matched appearance + self-match controls
+inria s42->whu matched mean_std: cross 0.6968 after 0.7034 delta +0.01 pp fraction 0.329
+inria s42->whu matched hist: cross 0.6968 after 0.7109 delta +0.01 pp fraction 0.7021
+inria s42->whu self-match mean_std (placebo): cross 0.6968 after 0.6915 delta -0.54 pp
+inria s42->whu self-match hist (placebo): cross 0.6968 after 0.6811 delta -1.58 pp
+inria s42->mass matched mean_std: cross 0.3052 after 0.3270 delta +0.02 pp fraction 0.0528
+inria s42->mass matched hist: cross 0.3052 after 0.2635 delta +0.00 pp fraction n/a (drop too small)
+inria s42->mass self-match mean_std (placebo): cross 0.3052 after 0.2814 delta -2.39 pp
+inria s42->mass self-match hist (placebo): cross 0.3052 after 0.2313 delta -7.39 pp
+inria s43->whu matched mean_std: cross 0.6971 after 0.6974 delta +0.00 pp fraction n/a (drop too small)
+inria s43->whu matched hist: cross 0.6971 after 0.7038 delta +0.00 pp fraction n/a (drop too small)
+inria s43->whu self-match mean_std (placebo): cross 0.6971 after 0.6865 delta -1.07 pp
+inria s43->whu self-match hist (placebo): cross 0.6971 after 0.6744 delta -2.27 pp
+inria s43->mass matched mean_std: cross 0.3294 after 0.3599 delta +0.03 pp fraction 0.0787
+inria s43->mass matched hist: cross 0.3294 after 0.3131 delta +0.00 pp fraction n/a (drop too small)
+inria s43->mass self-match mean_std (placebo): cross 0.3294 after 0.2795 delta -4.98 pp
+inria s43->mass self-match hist (placebo): cross 0.3294 after 0.2308 delta -9.86 pp
+inria s44->whu matched mean_std: cross 0.6650 after 0.6759 delta +0.01 pp fraction 0.2087
+inria s44->whu matched hist: cross 0.6650 after 0.6698 delta +0.00 pp fraction 0.091
+inria s44->whu self-match mean_std (placebo): cross 0.6650 after 0.6602 delta -0.48 pp
+inria s44->whu self-match hist (placebo): cross 0.6650 after 0.6237 delta -4.14 pp
+inria s44->mass matched mean_std: cross 0.3499 after 0.3866 delta +0.04 pp fraction 0.1
+inria s44->mass matched hist: cross 0.3499 after 0.3262 delta +0.00 pp fraction n/a (drop too small)
+inria s44->mass self-match mean_std (placebo): cross 0.3499 after 0.2887 delta -6.13 pp
+inria s44->mass self-match hist (placebo): cross 0.3499 after 0.2360 delta -11.39 pp
+mass s42->whu matched mean_std: cross 0.5687 after 0.4848 delta +0.00 pp fraction n/a (drop too small)
+mass s42->whu matched hist: cross 0.5687 after 0.4316 delta +0.00 pp fraction n/a (drop too small)
+mass s42->whu self-match mean_std (placebo): cross 0.5687 after 0.5498 delta -1.90 pp
+mass s42->whu self-match hist (placebo): cross 0.5687 after 0.5280 delta -4.07 pp
+mass s42->inria matched mean_std: cross 0.1995 after 0.3695 delta +0.17 pp fraction 0.3641
+mass s42->inria matched hist: cross 0.1995 after 0.2998 delta +0.10 pp fraction 0.2148
+mass s42->inria self-match mean_std (placebo): cross 0.1995 after 0.1881 delta -1.13 pp
+mass s42->inria self-match hist (placebo): cross 0.1995 after 0.2050 delta +0.55 pp
+mass s43->whu matched mean_std: cross 0.5943 after 0.4692 delta +0.00 pp fraction n/a (drop too small)
+mass s43->whu matched hist: cross 0.5943 after 0.4000 delta +0.00 pp fraction n/a (drop too small)
+mass s43->whu self-match mean_std (placebo): cross 0.5943 after 0.5458 delta -4.85 pp
+mass s43->whu self-match hist (placebo): cross 0.5943 after 0.5416 delta -5.27 pp
+mass s43->inria matched mean_std: cross 0.2090 after 0.3831 delta +0.17 pp fraction 0.3825
+mass s43->inria matched hist: cross 0.2090 after 0.2978 delta +0.09 pp fraction 0.195
+mass s43->inria self-match mean_std (placebo): cross 0.2090 after 0.2008 delta -0.82 pp
+mass s43->inria self-match hist (placebo): cross 0.2090 after 0.2201 delta +1.11 pp
+mass s44->whu matched mean_std: cross 0.5728 after 0.4333 delta +0.00 pp fraction n/a (drop too small)
+mass s44->whu matched hist: cross 0.5728 after 0.3504 delta +0.00 pp fraction n/a (drop too small)
+mass s44->whu self-match mean_std (placebo): cross 0.5728 after 0.5139 delta -5.88 pp
+mass s44->whu self-match hist (placebo): cross 0.5728 after 0.5108 delta -6.19 pp
+mass s44->inria matched mean_std: cross 0.2053 after 0.3365 delta +0.13 pp fraction 0.2951
+mass s44->inria matched hist: cross 0.2053 after 0.2621 delta +0.06 pp fraction 0.1278
+mass s44->inria self-match mean_std (placebo): cross 0.2053 after 0.2056 delta +0.03 pp
+mass s44->inria self-match hist (placebo): cross 0.2053 after 0.2128 delta +0.76 pp
+whu s42->inria matched mean_std: cross 0.3677 after 0.4472 delta +0.08 pp fraction 0.1606
+whu s42->inria matched hist: cross 0.3677 after 0.4584 delta +0.09 pp fraction 0.1833
+whu s42->inria self-match mean_std (placebo): cross 0.3677 after 0.3693 delta +0.15 pp
+whu s42->inria self-match hist (placebo): cross 0.3677 after 0.3884 delta +2.06 pp
+whu s42->mass matched mean_std: cross 0.3959 after 0.3278 delta +0.00 pp fraction n/a (drop too small)
+whu s42->mass matched hist: cross 0.3959 after 0.3181 delta +0.00 pp fraction n/a (drop too small)
+whu s42->mass self-match mean_std (placebo): cross 0.3959 after 0.3202 delta -7.57 pp
+whu s42->mass self-match hist (placebo): cross 0.3959 after 0.1846 delta -21.13 pp
+whu s43->inria matched mean_std: cross 0.4033 after 0.4791 delta +0.08 pp fraction 0.163
+whu s43->inria matched hist: cross 0.4033 after 0.4805 delta +0.08 pp fraction 0.166
+whu s43->inria self-match mean_std (placebo): cross 0.4033 after 0.3797 delta -2.36 pp
+whu s43->inria self-match hist (placebo): cross 0.4033 after 0.4114 delta +0.81 pp
+whu s43->mass matched mean_std: cross 0.3847 after 0.3441 delta +0.00 pp fraction n/a (drop too small)
+whu s43->mass matched hist: cross 0.3847 after 0.3293 delta +0.00 pp fraction n/a (drop too small)
+whu s43->mass self-match mean_std (placebo): cross 0.3847 after 0.3119 delta -7.28 pp
+whu s43->mass self-match hist (placebo): cross 0.3847 after 0.2238 delta -16.09 pp
+whu s44->inria matched mean_std: cross 0.2757 after 0.3861 delta +0.11 pp fraction 0.1939
+whu s44->inria matched hist: cross 0.2757 after 0.4134 delta +0.14 pp fraction 0.2418
+whu s44->inria self-match mean_std (placebo): cross 0.2757 after 0.2231 delta -5.26 pp
+whu s44->inria self-match hist (placebo): cross 0.2757 after 0.2638 delta -1.19 pp
+whu s44->mass matched mean_std: cross 0.3560 after 0.2748 delta +0.00 pp fraction n/a (drop too small)
+whu s44->mass matched hist: cross 0.3560 after 0.2765 delta +0.00 pp fraction n/a (drop too small)
+whu s44->mass self-match mean_std (placebo): cross 0.3560 after 0.3018 delta -5.41 pp
+whu s44->mass self-match hist (placebo): cross 0.3560 after 0.2064 delta -14.95 pp
+findings: /home/bcilab/DSAI/repo/M5_AGAIN/training/factor_isolation/phase3_appearance.txt

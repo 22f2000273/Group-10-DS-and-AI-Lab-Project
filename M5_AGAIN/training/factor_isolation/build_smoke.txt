@@ -1,0 +1,53 @@
+# pytest
+............                                                             [100%]
+12 passed in 1.22s
+# smoke
+SMOKE phase 0 identity
+  whu->whu: 0.923180
+  whu->inria: 0.949447
+  whu->mass: 0.978048
+  inria->whu: 0.967009
+  inria->inria: 0.993087
+  inria->mass: 0.993017
+  mass->whu: 0.986750
+  mass->inria: 0.986821
+  mass->mass: 0.977970
+SMOKE phase 1 resolution
+SMOKE phase 2 boundaries
+SMOKE phase 3 appearance
+SMOKE phase 4 combined
+SMOKE analyze
+analyze: 83 rows, 6 conclusion rows, findings /home/bcilab/DSAI/repo/M5_AGAIN/smoke/smoke_analysis.txt
+SMOKE_COMPLETE
+# analyze findings
+PHASE 5 — statistics (bootstrap B=20, paired cluster resampling)
+
+Sensitivity to an intervention, not proof of cause.
+
+Only one seed for whu in-domain IoU (0.9232) — bootstrap rule only
+Only one seed for inria in-domain IoU (0.9931) — bootstrap rule only
+Only one seed for mass in-domain IoU (0.9780) — bootstrap rule only
+
+Mass-test warning: 40 tiles / 10 source images → all Mass-test CIs are wide.
+
+Conclusion rows: 6
+Sensitivity to an intervention, not proof of cause.
+# tables generated
+annotation_rows.csv
+annotation_sensitivity.md
+appearance_rows.csv
+appearance_sensitivity.md
+combined_2x2.md
+combined_rows.csv
+conclusion_table.csv
+conclusion_table.md
+identity_matrix.md
+identity_rows.csv
+resolution_rows.csv
+resolution_sweep.md
+rtd_matrix.md
+# figures generated
+appearance_curves.png
+gsd_curves_inria.png
+gsd_curves_mass.png
+gsd_curves_whu.png

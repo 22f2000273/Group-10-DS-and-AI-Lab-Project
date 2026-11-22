@@ -1,0 +1,131 @@
+PHASE 2 — annotation boundaries (predictions cached; masks only changed)
+
+Shifts: px and metres reported; erode/dilate: disk element; boundary-tolerant:
+dilate both prediction and reference by r=2/3 (3x3, r iterations).
+Sensitivity to an intervention, not proof of cause.
+
+inria->whu shift 1px (0.30 m): mean IoU 0.6884, worst direction 0.6802
+inria->whu shift 2px (0.60 m): mean IoU 0.6695, worst direction 0.6588
+inria->whu shift 3px (0.90 m): mean IoU 0.6467, worst direction 0.6359
+inria->whu shift 5px (1.50 m): mean IoU 0.5994, worst direction 0.5864
+inria->whu shift 10px (3.00 m): mean IoU 0.4928, worst direction 0.4755
+inria->whu erode r=1 disk: IoU 0.6704 (0.30 m); tiles scored 2416
+inria->whu dilate r=1 disk: IoU 0.6928 (0.30 m); tiles scored 2416
+inria->whu erode r=2 disk: IoU 0.6262 (0.60 m); tiles scored 2416
+inria->whu dilate r=2 disk: IoU 0.6723 (0.60 m); tiles scored 2416
+inria->whu erode r=3 disk: IoU 0.5692 (0.90 m); tiles scored 2416
+inria->whu dilate r=3 disk: IoU 0.6423 (0.90 m); tiles scored 2416
+inria->whu erode r=5 disk: IoU 0.4606 (1.50 m); tiles scored 2416
+inria->whu dilate r=5 disk: IoU 0.5851 (1.50 m); tiles scored 2416
+inria->inria shift 1px (0.30 m): mean IoU 0.7127, worst direction 0.7107
+inria->inria shift 2px (0.60 m): mean IoU 0.7031, worst direction 0.6995
+inria->inria shift 3px (0.90 m): mean IoU 0.6901, worst direction 0.6852
+inria->inria shift 5px (1.50 m): mean IoU 0.6586, worst direction 0.6527
+inria->inria shift 10px (3.00 m): mean IoU 0.5727, worst direction 0.5664
+inria->inria erode r=1 disk: IoU 0.7010 (0.30 m); tiles scored 2025
+inria->inria dilate r=1 disk: IoU 0.7162 (0.30 m); tiles scored 2025
+inria->inria erode r=2 disk: IoU 0.6738 (0.60 m); tiles scored 2025
+inria->inria dilate r=2 disk: IoU 0.7049 (0.60 m); tiles scored 2025
+inria->inria erode r=3 disk: IoU 0.6359 (0.90 m); tiles scored 2025
+inria->inria dilate r=3 disk: IoU 0.6853 (0.90 m); tiles scored 2025
+inria->inria erode r=5 disk: IoU 0.5469 (1.50 m); tiles scored 2025
+inria->inria dilate r=5 disk: IoU 0.6375 (1.50 m); tiles scored 2025
+inria->mass shift 1px (1.00 m): mean IoU 0.3023, worst direction 0.2977
+inria->mass shift 2px (2.00 m): mean IoU 0.2949, worst direction 0.2862
+inria->mass shift 3px (3.00 m): mean IoU 0.2849, worst direction 0.2731
+inria->mass shift 5px (5.00 m): mean IoU 0.2626, worst direction 0.2474
+inria->mass shift 10px (10.00 m): mean IoU 0.2155, worst direction 0.1992
+inria->mass erode r=1 disk: IoU 0.3223 (1.00 m); tiles scored 40
+inria->mass dilate r=1 disk: IoU 0.2806 (1.00 m); tiles scored 40
+inria->mass erode r=2 disk: IoU 0.3258 (2.00 m); tiles scored 40
+inria->mass dilate r=2 disk: IoU 0.2553 (2.00 m); tiles scored 40
+inria->mass erode r=3 disk: IoU 0.3184 (3.00 m); tiles scored 40
+inria->mass dilate r=3 disk: IoU 0.2291 (3.00 m); tiles scored 40
+inria->mass erode r=5 disk: IoU 0.2653 (5.00 m); tiles scored 40
+inria->mass dilate r=5 disk: IoU 0.1928 (5.00 m); tiles scored 40
+mass->whu shift 1px (0.30 m): mean IoU 0.5633, worst direction 0.5576
+mass->whu shift 2px (0.60 m): mean IoU 0.5509, worst direction 0.5427
+mass->whu shift 3px (0.90 m): mean IoU 0.5354, worst direction 0.5267
+mass->whu shift 5px (1.50 m): mean IoU 0.5025, worst direction 0.4944
+mass->whu shift 10px (3.00 m): mean IoU 0.4259, worst direction 0.4193
+mass->whu erode r=1 disk: IoU 0.5368 (0.30 m); tiles scored 2416
+mass->whu dilate r=1 disk: IoU 0.5810 (0.30 m); tiles scored 2416
+mass->whu erode r=2 disk: IoU 0.4968 (0.60 m); tiles scored 2416
+mass->whu dilate r=2 disk: IoU 0.5782 (0.60 m); tiles scored 2416
+mass->whu erode r=3 disk: IoU 0.4490 (0.90 m); tiles scored 2416
+mass->whu dilate r=3 disk: IoU 0.5661 (0.90 m); tiles scored 2416
+mass->whu erode r=5 disk: IoU 0.3612 (1.50 m); tiles scored 2416
+mass->whu dilate r=5 disk: IoU 0.5363 (1.50 m); tiles scored 2416
+mass->inria shift 1px (0.30 m): mean IoU 0.1989, worst direction 0.1976
+mass->inria shift 2px (0.60 m): mean IoU 0.1977, worst direction 0.1951
+mass->inria shift 3px (0.90 m): mean IoU 0.1960, worst direction 0.1922
+mass->inria shift 5px (1.50 m): mean IoU 0.1918, worst direction 0.1861
+mass->inria shift 10px (3.00 m): mean IoU 0.1792, worst direction 0.1709
+mass->inria erode r=1 disk: IoU 0.1938 (0.30 m); tiles scored 2025
+mass->inria dilate r=1 disk: IoU 0.2027 (0.30 m); tiles scored 2025
+mass->inria erode r=2 disk: IoU 0.1862 (0.60 m); tiles scored 2025
+mass->inria dilate r=2 disk: IoU 0.2037 (0.60 m); tiles scored 2025
+mass->inria erode r=3 disk: IoU 0.1772 (0.90 m); tiles scored 2025
+mass->inria dilate r=3 disk: IoU 0.2026 (0.90 m); tiles scored 2025
+mass->inria erode r=5 disk: IoU 0.1560 (1.50 m); tiles scored 2025
+mass->inria dilate r=5 disk: IoU 0.1971 (1.50 m); tiles scored 2025
+mass->mass shift 1px (1.00 m): mean IoU 0.6495, worst direction 0.6405
+mass->mass shift 2px (2.00 m): mean IoU 0.6083, worst direction 0.5917
+mass->mass shift 3px (3.00 m): mean IoU 0.5575, worst direction 0.5372
+mass->mass shift 5px (5.00 m): mean IoU 0.4585, worst direction 0.4379
+mass->mass shift 10px (10.00 m): mean IoU 0.3002, worst direction 0.2877
+mass->mass erode r=1 disk: IoU 0.5948 (1.00 m); tiles scored 40
+mass->mass dilate r=1 disk: IoU 0.6707 (1.00 m); tiles scored 40
+mass->mass erode r=2 disk: IoU 0.4851 (2.00 m); tiles scored 40
+mass->mass dilate r=2 disk: IoU 0.6286 (2.00 m); tiles scored 40
+mass->mass erode r=3 disk: IoU 0.3622 (3.00 m); tiles scored 40
+mass->mass dilate r=3 disk: IoU 0.5642 (3.00 m); tiles scored 40
+mass->mass erode r=5 disk: IoU 0.2047 (5.00 m); tiles scored 40
+mass->mass dilate r=5 disk: IoU 0.4623 (5.00 m); tiles scored 40
+whu->whu shift 1px (0.30 m): mean IoU 0.8471, worst direction 0.8318
+whu->whu shift 2px (0.60 m): mean IoU 0.8146, worst direction 0.7956
+whu->whu shift 3px (0.90 m): mean IoU 0.7781, worst direction 0.7592
+whu->whu shift 5px (1.50 m): mean IoU 0.7072, worst direction 0.6906
+whu->whu shift 10px (3.00 m): mean IoU 0.5583, worst direction 0.5481
+whu->whu erode r=1 disk: IoU 0.8303 (0.30 m); tiles scored 2416
+whu->whu dilate r=1 disk: IoU 0.8419 (0.30 m); tiles scored 2416
+whu->whu erode r=2 disk: IoU 0.7712 (0.60 m); tiles scored 2416
+whu->whu dilate r=2 disk: IoU 0.7962 (0.60 m); tiles scored 2416
+whu->whu erode r=3 disk: IoU 0.6976 (0.90 m); tiles scored 2416
+whu->whu dilate r=3 disk: IoU 0.7404 (0.90 m); tiles scored 2416
+whu->whu erode r=5 disk: IoU 0.5598 (1.50 m); tiles scored 2416
+whu->whu dilate r=5 disk: IoU 0.6475 (1.50 m); tiles scored 2416
+whu->inria shift 1px (0.30 m): mean IoU 0.3664, worst direction 0.3647
+whu->inria shift 2px (0.60 m): mean IoU 0.3633, worst direction 0.3601
+whu->inria shift 3px (0.90 m): mean IoU 0.3590, worst direction 0.3545
+whu->inria shift 5px (1.50 m): mean IoU 0.3485, worst direction 0.3419
+whu->inria shift 10px (3.00 m): mean IoU 0.3179, worst direction 0.3085
+whu->inria erode r=1 disk: IoU 0.3610 (0.30 m); tiles scored 2025
+whu->inria dilate r=1 disk: IoU 0.3687 (0.30 m); tiles scored 2025
+whu->inria erode r=2 disk: IoU 0.3504 (0.60 m); tiles scored 2025
+whu->inria dilate r=2 disk: IoU 0.3657 (0.60 m); tiles scored 2025
+whu->inria erode r=3 disk: IoU 0.3362 (0.90 m); tiles scored 2025
+whu->inria dilate r=3 disk: IoU 0.3593 (0.90 m); tiles scored 2025
+whu->inria erode r=5 disk: IoU 0.3010 (1.50 m); tiles scored 2025
+whu->inria dilate r=5 disk: IoU 0.3426 (1.50 m); tiles scored 2025
+whu->mass shift 1px (1.00 m): mean IoU 0.3897, worst direction 0.3837
+whu->mass shift 2px (2.00 m): mean IoU 0.3737, worst direction 0.3628
+whu->mass shift 3px (3.00 m): mean IoU 0.3528, worst direction 0.3388
+whu->mass shift 5px (5.00 m): mean IoU 0.3075, worst direction 0.2922
+whu->mass shift 10px (10.00 m): mean IoU 0.2210, worst direction 0.2099
+whu->mass erode r=1 disk: IoU 0.3917 (1.00 m); tiles scored 40
+whu->mass dilate r=1 disk: IoU 0.3773 (1.00 m); tiles scored 40
+whu->mass erode r=2 disk: IoU 0.3634 (2.00 m); tiles scored 40
+whu->mass dilate r=2 disk: IoU 0.3474 (2.00 m); tiles scored 40
+whu->mass erode r=3 disk: IoU 0.3153 (3.00 m); tiles scored 40
+whu->mass dilate r=3 disk: IoU 0.3113 (3.00 m); tiles scored 40
+whu->mass erode r=5 disk: IoU 0.2173 (5.00 m); tiles scored 40
+whu->mass dilate r=5 disk: IoU 0.2558 (5.00 m); tiles scored 40
+
+Equivalent-perturbation reference (scale reference only: not evidence that datasets use different conventions):
+whu->inria: cross drop 49.47 pp = shift of 10.00 px (3.00 m) on whu diagonal curve. Scale reference only: not evidence that datasets use different conventions. [at largest tested shift; extrapolated beyond sweep range]
+whu->mass: cross drop 46.65 pp = shift of 10.00 px (10.00 m) on whu diagonal curve. Scale reference only: not evidence that datasets use different conventions. [at largest tested shift; extrapolated beyond sweep range]
+inria->whu: cross drop 2.00 pp = shift of 2.48 px (0.75 m) on inria diagonal curve. Scale reference only: not evidence that datasets use different conventions.
+inria->mass: cross drop 41.16 pp = shift of 10.00 px (10.00 m) on inria diagonal curve. Scale reference only: not evidence that datasets use different conventions. [at largest tested shift; extrapolated beyond sweep range]
+mass->whu: cross drop 9.78 pp = shift of 2.78 px (0.83 m) on mass diagonal curve. Scale reference only: not evidence that datasets use different conventions.
+mass->inria: cross drop 46.70 pp = shift of 10.00 px (3.00 m) on mass diagonal curve. Scale reference only: not evidence that datasets use different conventions. [at largest tested shift; extrapolated beyond sweep range]

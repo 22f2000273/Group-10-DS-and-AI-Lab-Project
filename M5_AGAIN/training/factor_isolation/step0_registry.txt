@@ -1,0 +1,19 @@
+STEP 0 — registry and cluster counts
+
+Discovered final baseline models:
+  inria seed 42: /home/bcilab/DSAI/repo/runs/baseline/unet_inria_seed42/best.pt
+  inria seed 43: /home/bcilab/DSAI/repo/runs/seeds/unet_inria_seed43/best.pt
+  inria seed 44: /home/bcilab/DSAI/repo/runs/seeds/unet_inria_seed44/best.pt
+  mass seed 42: /home/bcilab/DSAI/repo/runs/baseline/unet_mass_seed42/best.pt
+  mass seed 43: /home/bcilab/DSAI/repo/runs/seeds/unet_mass_seed43/best.pt
+  mass seed 44: /home/bcilab/DSAI/repo/runs/seeds/unet_mass_seed44/best.pt
+  whu seed 42: /home/bcilab/DSAI/repo/runs/baseline/unet_whu_seed42/best.pt
+  whu seed 43: /home/bcilab/DSAI/repo/runs/seeds/unet_whu_seed43/best.pt
+  whu seed 44: /home/bcilab/DSAI/repo/runs/seeds/unet_whu_seed44/best.pt
+
+Cluster counts (test):
+  whu: tiles=2416 (expected 2416), clusters=2416 (expected 2416) -> OK
+  inria: tiles=2025 (expected 2025), clusters=25 (expected 25) -> OK
+  mass: tiles=40 (expected 40), clusters=10 (expected 10) -> OK
+
+Registry written to M5_AGAIN/training/factor_isolation/models.json

@@ -1,0 +1,10 @@
+  pair inria->whu done
+  pair inria->inria done
+  pair inria->mass done
+  pair mass->whu done
+  pair mass->inria done
+  pair mass->mass done
+  pair whu->whu done
+  pair whu->inria done
+  pair whu->mass done
+findings: /home/bcilab/DSAI/repo/M5_AGAIN/training/factor_isolation/phase2_annotation.txt
