@@ -1,0 +1,31 @@
+{
+  "threshold": 0.5,
+  "tile_size": 512,
+  "resolution": {
+    "interpolation": "bilinear",
+    "levels": [
+      {"name": "scale_1.0", "scale": 1.0},
+      {"name": "scale_0.5", "scale": 0.5},
+      {"name": "scale_0.25", "scale": 0.25}
+    ]
+  },
+  "boundary": {
+    "struct": "3x3",
+    "shift_px": [2, 5],
+    "axes": ["x", "y"],
+    "morph_iters": [1, 2],
+    "boundary_tolerant_r": [2, 3],
+    "exclude_tiles_emptied_by_erosion": true
+  },
+  "appearance": {
+    "clip": [0, 1],
+    "levels": [
+      {"name": "brightness_0.75", "kind": "brightness", "factor": 0.75},
+      {"name": "brightness_1.25", "kind": "brightness", "factor": 1.25},
+      {"name": "contrast_0.75", "kind": "contrast", "factor": 0.75},
+      {"name": "contrast_1.25", "kind": "contrast", "factor": 1.25},
+      {"name": "saturation_0.5", "kind": "saturation", "factor": 0.5},
+      {"name": "saturation_1.5", "kind": "saturation", "factor": 1.5}
+    ]
+  }
+}

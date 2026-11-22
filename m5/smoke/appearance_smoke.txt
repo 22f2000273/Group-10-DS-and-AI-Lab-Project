@@ -1,0 +1,20 @@
+# Experiment 3 — Appearance (SMOKE TEST ONLY, not full evaluation)
+Source: src/evaluation/factor_sensitivity.py --experiment appearance
+Config: configs/factor_sensitivity.json
+Model: runs/baseline/unet_mass_seed42/best.pt (Mass baseline, seed 42)
+Test set: /home/bcilab/DSAI/data_view/Mass/test (40 tiles), threshold 0.5
+
+What changes: one pixel-level transform per level on the test IMAGE only;
+reference masks and model unchanged; inference re-run; values clipped to [0,1].
+Configured levels (all): brightness b=0.75, 1.25; contrast c=0.75, 1.25
+(mu = image mean); saturation s=0.5, 1.5 (g = greyscale value). Identical
+factors for every tile of every dataset.
+
+Level smoke-tested: brightness_0.75 (x' = 0.75 x)
+  IoU before: 0.6665 (unmodified images, same model)
+  IoU after:  0.6255
+  Change:     -4.0992 percentage points
+  Precision after: 0.7129 | Recall after: 0.8362
+Direction expected: darker images change predictions; IoU falls; confirmed.
+Errors/warnings: none. All numbers finite. Full evaluation NOT run.
+Raw JSON: training/factor_sensitivity/smoke/smoke_appearance_mass.json

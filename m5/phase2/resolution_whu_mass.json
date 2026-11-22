@@ -1,0 +1,54 @@
+{
+  "experiment": "resolution",
+  "train_set": "whu",
+  "test_set": "mass",
+  "checkpoint": "/home/bcilab/DSAI/repo/runs/baseline/unet_whu_seed42/best.pt",
+  "threshold": 0.5,
+  "baseline_unmodified": {
+    "iou": 0.39590723836739367,
+    "precision": 0.7678348873258087,
+    "recall": 0.4497452688094161,
+    "f1": 0.5672400392886185,
+    "tp": 788591,
+    "fp": 238441,
+    "fn": 964826,
+    "tn": 8493902,
+    "n_pixels": 10485760,
+    "boundary_tolerant_iou": {
+      "2": 0.44575596562040726,
+      "3": 0.47035831552020924
+    }
+  },
+  "levels": {
+    "scale_1.0": {
+      "tiles_total": 40,
+      "tiles_scored": 40,
+      "tiles_excluded_emptied": 0,
+      "before_iou": 0.39590723836739367,
+      "after_iou": 0.39590723836739367,
+      "delta_iou_pp": 0.0,
+      "after_precision": 0.7678348873258087,
+      "after_recall": 0.4497452688094161
+    },
+    "scale_0.5": {
+      "tiles_total": 40,
+      "tiles_scored": 40,
+      "tiles_excluded_emptied": 0,
+      "before_iou": 0.39590723836739367,
+      "after_iou": 0.22705909893038498,
+      "delta_iou_pp": -16.88481394370087,
+      "after_precision": 0.6487211843103742,
+      "after_recall": 0.2588899274958552
+    },
+    "scale_0.25": {
+      "tiles_total": 40,
+      "tiles_scored": 40,
+      "tiles_excluded_emptied": 0,
+      "before_iou": 0.39590723836739367,
+      "after_iou": 0.06855763116079079,
+      "delta_iou_pp": -32.73496072066029,
+      "after_precision": 0.6540625573529797,
+      "after_recall": 0.07113709973155273
+    }
+  }
+}

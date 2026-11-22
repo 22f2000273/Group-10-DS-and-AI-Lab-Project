@@ -1,0 +1,29 @@
+{
+  "experiment": "resolution",
+  "dataset": "mass",
+  "checkpoint": "/home/bcilab/DSAI/repo/runs/baseline/unet_mass_seed42/best.pt",
+  "threshold": 0.5,
+  "levels": {
+    "scale_0.5": {
+      "tiles_total": 40,
+      "tiles_scored": 40,
+      "tiles_excluded_emptied": 0,
+      "before_iou": 0.6665061142931062,
+      "after_iou": 0.3033119645498003,
+      "delta_iou_pp": -36.31941497433059,
+      "after_precision": 0.8384864778203001,
+      "after_recall": 0.32213272712651925
+    }
+  },
+  "baseline_unmodified": {
+    "iou": 0.6665061142931062,
+    "precision": 0.7730503962973584,
+    "recall": 0.8286482907374572,
+    "f1": 0.7998843911542718,
+    "tp": 1452966,
+    "fp": 426557,
+    "fn": 300451,
+    "tn": 8305786,
+    "n_pixels": 10485760
+  }
+}

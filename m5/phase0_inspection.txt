@@ -1,0 +1,52 @@
+# M5 Phase 0 — read-only inspection (no experiment code, no evaluation run)
+
+## 1. Baseline checkpoints and configs (Protocol A, seed 42, plain U-Net, BCE+Dice)
+- WHU:  /home/bcilab/DSAI/repo/runs/baseline/unet_whu_seed42/best.pt
+        config: /home/bcilab/DSAI/repo/runs/baseline/unet_whu_seed42/config.json
+- Inria: /home/bcilab/DSAI/repo/runs/baseline/unet_inria_seed42/best.pt
+        config: /home/bcilab/DSAI/repo/runs/baseline/unet_inria_seed42/config.json
+- Mass:  /home/bcilab/DSAI/repo/runs/baseline/unet_mass_seed42/best.pt
+        config: /home/bcilab/DSAI/repo/runs/baseline/unet_mass_seed42/config.json
+Each config has arch=unet, seed=42, crop=null, amp=false, epochs=50, batch_size=8.
+evaluate.py:49-56 requires config.json next to the checkpoint to rebuild the model.
+
+## 2. Test split folders and how evaluate.py loads them
+Data root on server: /home/bcilab/DSAI/data_view (no re-download needed).
+- WHU:   /home/bcilab/DSAI/data_view/WHU/test/{images,masks}   — 2,416 PNG pairs
+- Inria: /home/bcilab/DSAI/data_view/Inria/test/{images,masks} — 2,025 PNG pairs
+- Mass:  /home/bcilab/DSAI/data_view/Mass/test/{images,masks}  — 40 PNG pairs
+Folder/key mapping is FOLDER_OF_KEY in src/data/dataset.py:23.
+Loading: evaluate.py:70-74 builds `TileDataset(data_root, ds, "test")` then
+`make_loader(..., batch_size=8, shuffle=False, num_workers=0, seed=0)`.
+TileDataset.__getitem__ (dataset.py:87-103): image RGB /255 → float32 3xHxW;
+mask (value > 0) → float32 1xHxW; no augmentation/crop on test; returns "name".
+
+## 3. Functions to reuse and threshold application
+- src/evaluation/evaluate.py:22-35 `evaluate_model(model, loader, device)`:
+  @torch.no_grad, model.eval(), loops batches, calls
+  `acc.update(logits.float(), msk, threshold=0.5)` — threshold is applied INSIDE
+  ConfusionAccumulator.update; returns acc.compute() metrics dict.
+- src/evaluation/metrics.py:14-56 `ConfusionAccumulator`:
+  update() line 27: `pred = (torch.sigmoid(logits) > threshold)`, line 28
+  `tgt = (target > 0)`; accumulates global TP/FP/FN/TN over all pixels;
+  compute() returns iou, precision, recall, f1, tp, fp, fn, tn, n_pixels.
+- Relative Transfer Drop (RTD) is NOT in metrics.py; it is in
+  src/evaluation/make_matrix.py:4,70-82:
+  RTD(A→B) = (IoU(A,A) - IoU(A,B)) / IoU(A,A) * 100; diagonal = 0.
+- NOTE: prompt says metrics.py contains RTD — actual location is make_matrix.py.
+- NOTE: `files/m3-professor-response/M3_Professor_Questions_Response.md`
+  is NOT present in this repo or on this server (searched /home/bcilab/DSAI).
+  Therefore the M3 §5.7 factor definitions and §5.4 boundary-tolerant IoU
+  definition could not be re-read locally. The definitions in the M5 prompt
+  itself are sufficient for resolution/appearance; the exact boundary-tolerant
+  IoU formula must be supplied before Phase 1 implements that metric.
+
+## 4. Tile size and mask values (checked on disk)
+- All sampled test tiles: images 512x512 RGB PNG, masks 512x512 mode L.
+- Full scan of every test mask: values are exactly {0, 1} for all datasets.
+- Empty masks (all-zero): WHU 685/2416, Inria 447/2025, Mass 0/40.
+  (Normal for rooftop tiles; note for scoring — they contribute only TN,
+  and would become "emptied" masks under erosion; count separately.)
+
+## Status
+Phase 0 complete. STOP — awaiting the word before writing experiment code.

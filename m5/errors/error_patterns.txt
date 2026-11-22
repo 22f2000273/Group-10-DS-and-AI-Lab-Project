@@ -1,0 +1,37 @@
+# M5 Phase 3 — dominant error patterns (from visual inspection of contact sheets)
+
+## mass_to_whu
+
+Dominant pattern: Large red false-positive regions cover fields and dark terrain, with small red specks on tree canopies and roads; the Mass-trained model fires on non-building surfaces at the 0.3 m WHU scale.
+
+## mass_to_inria
+
+Dominant pattern: Blue false negatives mark missed roofs in forest and rural settlements, while red false positives cover forest patches and water edges; both missed buildings and spurious detections are visible.
+
+## mass_to_mass
+
+Dominant pattern: Mostly green overlap on dense housing with red and blue fringing along building outlines and roads — predominantly boundary/localisation error rather than whole-building misses.
+
+## whu_to_whu
+
+Dominant pattern: Small scattered red false positives on trees, roads and shadows, with occasional tiny blue false negatives — mainly boundary/small-object errors on a few unusual tiles (water, quarries, golf courses).
+
+## whu_to_inria
+
+Dominant pattern: Whole roofs appear blue (missed) in wooded residential areas, with occasional red false positives on roads — the dominant visible pattern is systematic false negatives on Inria buildings.
+
+## whu_to_mass
+
+Dominant pattern: Blue false negatives cover many roofs in dense neighbourhoods alongside red false positives on roads and parking — large localisation and detection failure across the housing grid.
+
+## inria_to_whu
+
+Dominant pattern: Sparse small red false positives on fields, roads and tree clusters with very few blue regions — the model rarely fires and produces isolated spurious detections.
+
+## inria_to_inria
+
+Dominant pattern: Mixed whole-building blue misses and red over-predictions in industrial and residential tiles, plus edge fringing — both detection and boundary errors are visible.
+
+## inria_to_mass
+
+Dominant pattern: Dense suburban roofs are largely blue (missed) with red false positives on roads and parking — predominantly systematic false negatives on the 1 m Massachusetts tiles.

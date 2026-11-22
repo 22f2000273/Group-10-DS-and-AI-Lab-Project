@@ -1,0 +1,54 @@
+{
+  "experiment": "resolution",
+  "train_set": "inria",
+  "test_set": "whu",
+  "checkpoint": "/home/bcilab/DSAI/repo/runs/baseline/unet_inria_seed42/best.pt",
+  "threshold": 0.5,
+  "baseline_unmodified": {
+    "iou": 0.6968824159381128,
+    "precision": 0.7677073114569121,
+    "recall": 0.8830937878759975,
+    "f1": 0.8213679502982473,
+    "tp": 62238986,
+    "fp": 18832257,
+    "fn": 8239356,
+    "tn": 544029305,
+    "n_pixels": 633339904,
+    "boundary_tolerant_iou": {
+      "2": 0.7116285794151196,
+      "3": 0.7207747436288038
+    }
+  },
+  "levels": {
+    "scale_1.0": {
+      "tiles_total": 2416,
+      "tiles_scored": 2416,
+      "tiles_excluded_emptied": 0,
+      "before_iou": 0.6968824159381128,
+      "after_iou": 0.6968824159381128,
+      "delta_iou_pp": 0.0,
+      "after_precision": 0.7677073114569121,
+      "after_recall": 0.8830937878759975
+    },
+    "scale_0.5": {
+      "tiles_total": 2416,
+      "tiles_scored": 2416,
+      "tiles_excluded_emptied": 0,
+      "before_iou": 0.6968824159381128,
+      "after_iou": 0.671655936321181,
+      "delta_iou_pp": -2.5226479616931807,
+      "after_precision": 0.7587637876850765,
+      "after_recall": 0.854026163101283
+    },
+    "scale_0.25": {
+      "tiles_total": 2416,
+      "tiles_scored": 2416,
+      "tiles_excluded_emptied": 0,
+      "before_iou": 0.6968824159381128,
+      "after_iou": 0.4862161255160571,
+      "delta_iou_pp": -21.066629042205577,
+      "after_precision": 0.7317494625294461,
+      "after_recall": 0.5916772559717707
+    }
+  }
+}

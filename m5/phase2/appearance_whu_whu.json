@@ -1,0 +1,84 @@
+{
+  "experiment": "appearance",
+  "train_set": "whu",
+  "test_set": "whu",
+  "checkpoint": "/home/bcilab/DSAI/repo/runs/baseline/unet_whu_seed42/best.pt",
+  "threshold": 0.5,
+  "baseline_unmodified": {
+    "iou": 0.8624041896348423,
+    "precision": 0.9247712643522539,
+    "recall": 0.9274711797278091,
+    "f1": 0.9261192542784519,
+    "tp": 65366631,
+    "fp": 5317476,
+    "fn": 5111711,
+    "tn": 557544086,
+    "n_pixels": 633339904,
+    "boundary_tolerant_iou": {
+      "2": 0.8684411114836733,
+      "3": 0.8720976471325672
+    }
+  },
+  "levels": {
+    "brightness_0.75": {
+      "tiles_total": 2416,
+      "tiles_scored": 2416,
+      "tiles_excluded_emptied": 0,
+      "before_iou": 0.8624041896348423,
+      "after_iou": 0.808706202960609,
+      "delta_iou_pp": -5.369798667423331,
+      "after_precision": 0.8913941735800128,
+      "after_recall": 0.8970984589847474
+    },
+    "brightness_1.25": {
+      "tiles_total": 2416,
+      "tiles_scored": 2416,
+      "tiles_excluded_emptied": 0,
+      "before_iou": 0.8624041896348423,
+      "after_iou": 0.7601383741168591,
+      "delta_iou_pp": -10.226581551798319,
+      "after_precision": 0.8471360860824109,
+      "after_recall": 0.8809780457094181
+    },
+    "contrast_0.75": {
+      "tiles_total": 2416,
+      "tiles_scored": 2416,
+      "tiles_excluded_emptied": 0,
+      "before_iou": 0.8624041896348423,
+      "after_iou": 0.7833510919011055,
+      "delta_iou_pp": -7.905309773373681,
+      "after_precision": 0.9105787063711523,
+      "after_recall": 0.8486341378462053
+    },
+    "contrast_1.25": {
+      "tiles_total": 2416,
+      "tiles_scored": 2416,
+      "tiles_excluded_emptied": 0,
+      "before_iou": 0.8624041896348423,
+      "after_iou": 0.8430378719838731,
+      "delta_iou_pp": -1.936631765096919,
+      "after_precision": 0.9117718219750958,
+      "after_recall": 0.9179190395824011
+    },
+    "saturation_0.5": {
+      "tiles_total": 2416,
+      "tiles_scored": 2416,
+      "tiles_excluded_emptied": 0,
+      "before_iou": 0.8624041896348423,
+      "after_iou": 0.8447005493172155,
+      "delta_iou_pp": -1.7703640317626834,
+      "after_precision": 0.9139759749035697,
+      "after_recall": 0.9176578103951424
+    },
+    "saturation_1.5": {
+      "tiles_total": 2416,
+      "tiles_scored": 2416,
+      "tiles_excluded_emptied": 0,
+      "before_iou": 0.8624041896348423,
+      "after_iou": 0.8539297566242752,
+      "delta_iou_pp": -0.8474433010567162,
+      "after_precision": 0.9198218212082346,
+      "after_recall": 0.9226033296867284
+    }
+  }
+}
