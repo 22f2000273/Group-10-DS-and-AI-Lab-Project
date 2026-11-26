@@ -1,0 +1,13 @@
+[START] mass lr=3e-4
+[DONE] mass lr=3e-4 best_ep=42 val=0.6656 steps=3450 (18.6 min)
+[START] mass lr=3e-3
+[DONE] mass lr=3e-3 best_ep=44 val=0.6306 steps=3450 (18.5 min)
+[START] whu lr=3e-4
+[DONE] whu lr=3e-4 best_ep=45 val=0.9014 steps=29600 (153.6 min)
+[START] whu lr=3e-3
+[DONE] whu lr=3e-3 best_ep=42 val=0.8787 steps=29600 (156.0 min)
+[START] inria lr=3e-4
+[DONE] inria lr=3e-4 best_ep=44 val=0.7457 steps=65850 (331.6 min)
+[START] inria lr=3e-3
+[DONE] inria lr=3e-3 best_ep=2 val=0.5490 steps=15804 (80.3 min)
+PHASE1_COMPLETE

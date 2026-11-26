@@ -1,0 +1,43 @@
+PHASE 2 — regularisation and optimizer (seed 42)
+
+SGD uses the standard recipe (lr 1e-2, momentum 0.9, wd 1e-4), intentionally
+not tied to LR*: SGD at AdamW learning rates is not a fair optimizer test.
+Selection by best validation IoU ONLY; test scores never used.
+
+## mass
+
+| configuration | optimizer | lr | wd | best epoch | best val IoU |
+|---|---|---|---|---|---|
+| baseline (reference) | adamw | 1e-3 | 1e-4 | 43 | 0.6569 |
+| phase1 lr3e-4 | adamw | 3e-4 | 1e-4 | — | 0.6656 |
+| phase1 lr3e-3 | adamw | 3e-3 | 1e-4 | — | 0.6306 |
+| phase2 wd1e2 | adamw | 3e-4 | 1e-2 | 34 | 0.6651 |
+| phase2 sgd | sgd | 1e-2 | 1e-4 | 42 | 0.6588 |
+
+Current best configuration for mass by validation IoU: **lr3e-4** (val IoU 0.6656).
+
+## whu
+
+| configuration | optimizer | lr | wd | best epoch | best val IoU |
+|---|---|---|---|---|---|
+| baseline (reference) | adamw | 1e-3 | 1e-4 | 39 | 0.8851 |
+| phase1 lr3e-4 | adamw | 3e-4 | 1e-4 | — | 0.9014 |
+| phase1 lr3e-3 | adamw | 3e-3 | 1e-4 | — | 0.8787 |
+| phase2 wd1e2 | adamw | 3e-4 | 1e-2 | 50 | 0.8987 |
+| phase2 sgd | sgd | 1e-2 | 1e-4 | 50 | 0.8990 |
+
+Current best configuration for whu by validation IoU: **lr3e-4** (val IoU 0.9014).
+
+## inria
+
+| configuration | optimizer | lr | wd | best epoch | best val IoU |
+|---|---|---|---|---|---|
+| baseline (reference) | adamw | 1e-3 | 1e-4 | 44 | 0.7293 |
+| phase1 lr3e-4 | adamw | 3e-4 | 1e-4 | — | 0.7457 |
+| phase1 lr3e-3 | adamw | 3e-3 | 1e-4 | — | 0.5490 |
+| phase2 wd1e2 | adamw | 3e-4 | 1e-2 | 47 | 0.7414 |
+| phase2 sgd | sgd | 1e-2 | 1e-4 | 45 | 0.7539 |
+
+Current best configuration for inria by validation IoU: **sgd** (val IoU 0.7539).
+
+STOP — awaiting the word for Phase 3.

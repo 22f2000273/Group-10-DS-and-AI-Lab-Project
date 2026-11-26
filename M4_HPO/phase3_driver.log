@@ -1,0 +1,27 @@
+selection written
+
+== IoU matrix (arch=unet) ==
+| train\test | whu | inria | mass |
+|---|---|---|---|
+| whu | 0.8783 | 0.4022 | 0.3698 |
+| inria | 0.7313 | 0.7394 | 0.3083 |
+| mass | 0.5670 | 0.1952 | 0.6866 | 
+
+== RTD % matrix ==
+| train\test | whu | inria | mass |
+|---|---|---|---|
+| whu | 0.0000 | 54.21 | 57.89 |
+| inria | 1.10 | 0.0000 | 58.31 |
+| mass | 17.43 | 71.57 | 0.0000 |
+
+written: matrix_iou.csv, matrix_rtd.csv, matrix.md in /tmp/opencode/hpo_matrix/out
+PHASE3_COMPLETE
+PHASE 3 — final comparison (numbers only from the matrices)
+
+Every statement below describes what the matrices show; no causes are added.
+
+Largest RTD reduction: whu->mass (+3.79 pp RTD, IoU -2.61 pp).
+Worst IoU change on a cross pair: whu->mass (-2.61 pp IoU, RTD +3.79 pp).
+In-domain improved for: whu, inria, mass.
+Easiest target dataset by summed cross-IoU: original whu, optimised whu.
+

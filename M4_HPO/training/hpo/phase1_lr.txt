@@ -1,0 +1,36 @@
+PHASE 1 — learning-rate sweep (seed 42, AdamW, wd 1e-4)
+
+Selection is by best validation IoU (max val_iou in log.csv) ONLY.
+results.json test scores are recorded for completeness but never used to choose.
+
+## mass
+
+| lr | best epoch | best val IoU |
+|---|---|---|
+| 1e-3 (baseline reference) | 43 | 0.6569 |
+| 3e-4 | 42 | 0.6656 |
+| 3e-3 | 44 | 0.6306 |
+
+Best learning rate for mass by validation IoU: **3e-4** (val IoU 0.6656).
+
+## whu
+
+| lr | best epoch | best val IoU |
+|---|---|---|
+| 1e-3 (baseline reference) | 39 | 0.8851 |
+| 3e-4 | 45 | 0.9014 |
+| 3e-3 | 42 | 0.8787 |
+
+Best learning rate for whu by validation IoU: **3e-4** (val IoU 0.9014).
+
+## inria
+
+| lr | best epoch | best val IoU |
+|---|---|---|
+| 1e-3 (baseline reference) | 44 | 0.7293 |
+| 3e-4 | 44 | 0.7457 |
+| 3e-3 | 2 | 0.5490 |
+
+Best learning rate for inria by validation IoU: **3e-4** (val IoU 0.7457).
+
+STOP — awaiting the word for Phase 2.

@@ -1,0 +1,26 @@
+PHASE 3 — selection, retraining, optimised matrix
+
+Selection by best validation IoU (seed-42 runs) ONLY; test scores were
+recorded but never used to choose.
+
+## mass
+Selected: phase1_lr:adamw lr=3e-4 wd=1e-4 (phase1_mass_lr3e4) — best val IoU 0.6656
+Runner-up: phase2:adamw lr=3e-4 wd=1e-2 (phase2_mass_wd1e2) — 0.6651 (gap +0.0005).
+
+Seed 43 already retrained (val IoU 0.6661) — skipped.
+Seed 44 already retrained (val IoU 0.6699) — skipped.
+
+## whu
+Selected: phase1_lr:adamw lr=3e-4 wd=1e-4 (phase1_whu_lr3e4) — best val IoU 0.9014
+Runner-up: phase2:sgd lr=1e-2 wd=1e-4 (phase2_whu_sgd) — 0.8990 (gap +0.0024).
+
+Seed 43 already retrained (val IoU 0.9009) — skipped.
+Seed 44 already retrained (val IoU 0.8899) — skipped.
+
+## inria
+Selected: phase2:sgd lr=1e-2 wd=1e-4 (phase2_inria_sgd) — best val IoU 0.7539
+Runner-up: phase1_lr:adamw lr=3e-4 wd=1e-4 (phase1_inria_lr3e4) — 0.7457 (gap +0.0082).
+
+Seed 43 already retrained (val IoU 0.7519) — skipped.
+Seed 44 already retrained (val IoU 0.7502) — skipped.
+

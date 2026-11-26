@@ -1,0 +1,12 @@
+[dry_run] forcing tiny settings: max 8 tiles/split, 2 epochs, batch 2, crop 256
+Device: cuda (NVIDIA L40S)
+params: 31,037,633
+train tiles: 8, validation tiles: 8
+epoch 1/2 | step 4 | train_loss 1.5967 | val_loss 1.5217 | val_IoU 0.0000 | val_F1 0.0000 | lr 1.00e-03 | 3.8s
+  -> best.pt saved (val IoU 0.0000)
+epoch 2/2 | step 8 | train_loss 1.4467 | val_loss 1.5914 | val_IoU 0.0813 | val_F1 0.1504 | lr 1.00e-03 | 0.3s
+  -> best.pt saved (val IoU 0.0813)
+TEST whu: IoU 0.0307 F1 0.0596 (n=8 tiles)
+TEST inria: IoU 0.1402 F1 0.2459 (n=8 tiles)
+TEST mass: IoU 0.1503 F1 0.2614 (n=8 tiles)
+results.json written to M4_HPO/runs/hpo/phase0_dryrun_mass/results.json
