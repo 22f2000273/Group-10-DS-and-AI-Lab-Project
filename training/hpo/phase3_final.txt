@@ -1,0 +1,10 @@
+PHASE 3 — final comparison (numbers only from the matrices)
+
+Every statement below describes what the matrices show; no causes are added.
+
+Largest RTD reduction: whu->inria (-3.15 pp RTD, IoU +3.45 pp).
+Largest RTD increase: whu->mass (+3.79 pp RTD, IoU -2.61 pp).
+Worst IoU change on a cross pair: whu->mass (-2.61 pp IoU, RTD +3.79 pp).
+In-domain improved for: whu, inria, mass.
+Easiest target dataset by summed cross-IoU: original whu, optimised whu.
+

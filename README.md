@@ -49,13 +49,15 @@ src/
                 (train.py, evaluate.py, metrics.py, make_matrix.py)
 tests/          automated tests (pytest, 12 tests)
 evidence/       smoke-test evidence (logs, configs, matrices) proving the pipeline runs end to end
-training/       Milestone 4 training record:
+training/       Milestone 4 training record (see training/README.md for the index):
   results_tracker.csv   every run, its settings and its test scores
   summaries/            one summary file per run + the subset-control summary
   matrices/             baseline and equal-budget IoU / RTD matrices
   logs/                 per-run training logs
   plots/                training curves and result figures (with PLOTS.md index)
   optional/             ResNet-34 variant, focal-loss comparison and latency results
+  hpo/                  per-dataset tuning and the second transfer matrix (see hpo/README.md)
+  factor_isolation/     Milestone 5 factor-isolation study
 docs/           milestone reports (Milestone 1–3 PDFs; Milestone 4 report to be added)
 notebooks/      EDA.ipynb and Preprocessing.ipynb from Milestone 2
 ```
