@@ -99,7 +99,7 @@ def test_band_k0_equals_ordinary():
     g = p.clone(); g[0, 0, 5:10, 5:10] = 1
     assert not metrics_ext.band_mask(g[0], 0).any()
     assert metrics_ext.counts_from_binary(p[0], g[0]) == metrics_ext.counts_from_binary(
-        p[0][~metrics_ext.band_mask(g[0], 0)], g[0][~metrics_ext.band_mask(g[0], 0)])
+        p[0][0][~metrics_ext.band_mask(g[0], 0)], g[0][0][~metrics_ext.band_mask(g[0], 0)])
 
 
 def test_appearance_identities_and_range():
