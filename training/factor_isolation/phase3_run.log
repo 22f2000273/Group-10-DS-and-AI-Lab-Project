@@ -81,4 +81,4 @@ whu s44->mass matched mean_std: cross 0.3560 after 0.2748 delta +0.00 pp fractio
 whu s44->mass matched hist: cross 0.3560 after 0.2765 delta +0.00 pp fraction n/a (drop too small)
 whu s44->mass self-match mean_std (placebo): cross 0.3560 after 0.3018 delta -5.41 pp
 whu s44->mass self-match hist (placebo): cross 0.3560 after 0.2064 delta -14.95 pp
-findings: /home/bcilab/DSAI/repo/M5_AGAIN/training/factor_isolation/phase3_appearance.txt
+findings: /home/bcilab/DSAI/repo/training/factor_isolation/phase3_appearance.txt

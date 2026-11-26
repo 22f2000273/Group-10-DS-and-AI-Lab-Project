@@ -16,4 +16,4 @@ whu s43->inria: native 0.4033 res 0.4033 app 0.4791 both 0.4791 | delta_res +0.0
 whu s43->mass: native 0.3847 res 0.2532 app 0.3441 both 0.3085 | delta_res -13.15 pp, delta_app -4.06 pp, delta_both -7.62 pp, interaction +9.59 pp, unexplained residual +55.95 pp
 whu s44->inria: native 0.2757 res 0.2757 app 0.3861 both 0.3861 | delta_res +0.00 pp, delta_app +11.04 pp, delta_both +11.04 pp, interaction +0.00 pp, unexplained residual +45.92 pp
 whu s44->mass: native 0.3560 res 0.2963 app 0.2748 both 0.2994 | delta_res -5.97 pp, delta_app -8.11 pp, delta_both -5.65 pp, interaction +8.43 pp, unexplained residual +54.59 pp
-findings: /home/bcilab/DSAI/repo/M5_AGAIN/training/factor_isolation/phase4_combined.txt
+findings: /home/bcilab/DSAI/repo/training/factor_isolation/phase4_combined.txt

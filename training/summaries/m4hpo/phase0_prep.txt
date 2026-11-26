@@ -1,0 +1,33 @@
+PHASE 0 — preparation (no real training)
+========================================
+Code inspection: src/evaluation/train.py:96 already has
+  --optimizer choices=['adam','adamw','sgd']; build_optimizer() at line 122-128
+  uses torch.optim.SGD(momentum=0.9) for sgd. No code change needed; AdamW
+  behaviour untouched.
+
+pytest: 24 passed (12 original + 12 M5 tests). Two issues found and fixed
+before recording this result:
+  1. M5 test test_band_k0_equals_ordinary had a 2-D/3-D indexing bug
+     after the band-mask fix; corrected and re-staged.
+  2. data/README.md was missing (deleted by a teammate's remote commit);
+     restored verbatim from commit 3c3d947 so tests/test_data.py passes.
+
+Dry run: python3 src/evaluation/train.py --train_set mass --dry_run --seed 42
+  output: runs/hpo/phase0_dryrun_mass/
+  2 epochs, 8 optimiser steps, finite losses, best.pt/config.json/log.csv/
+  results.json all written; test IoUs recorded (dry-run only, NOT used for selection).
+
+Baseline reference (seed 42, do NOT rerun):
+  WHU:    best val IoU 0.8851 (epoch 39)
+  Inria:  best val IoU 0.7293 (epoch 44)
+  Mass:   best val IoU 0.6569 (epoch 43)
+  Seeds 43/44 baselines also exist.
+
+Selection rule: best val IoU in log.csv ONLY. results.json test scores are
+recorded but never used to choose a configuration.
+
+Structure: all new files in /home/bcilab/DSAI/repo/training/ staging  (mirrors runs/hpo
+and training/summaries/m4hpo). hpo_summary.csv created with
+the specified header and no rows yet.
+
+STOP — awaiting the word for Phase 1 (6 LR runs).

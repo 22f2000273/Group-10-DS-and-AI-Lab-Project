@@ -13,5 +13,5 @@ SMOKE phase 2 boundaries
 SMOKE phase 3 appearance
 SMOKE phase 4 combined
 SMOKE analyze
-analyze: 83 rows, 6 conclusion rows, findings /home/bcilab/DSAI/repo/M5_AGAIN/smoke/smoke_analysis.txt
+analyze: 83 rows, 6 conclusion rows, findings /home/bcilab/DSAI/repo/training/factor_isolation/smoke/smoke_analysis.txt
 SMOKE_COMPLETE

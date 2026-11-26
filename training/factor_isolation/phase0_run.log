@@ -25,4 +25,4 @@ whu s43 -> mass: runner 0.3847011330 ref 0.3847011330 diff 0.00e+00 OK
 whu s44 -> whu: runner 0.8453406847 ref 0.8453406847 diff 0.00e+00 OK
 whu s44 -> inria: runner 0.2756903405 ref 0.2756903405 diff 0.00e+00 OK
 whu s44 -> mass: runner 0.3559576463 ref 0.3559576463 diff 0.00e+00 OK
-findings: /home/bcilab/DSAI/repo/M5_AGAIN/training/factor_isolation/phase0_identity.txt
+findings: /home/bcilab/DSAI/repo/training/factor_isolation/phase0_identity.txt

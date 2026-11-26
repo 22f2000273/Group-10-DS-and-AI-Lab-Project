@@ -16,4 +16,4 @@ Cluster counts (test):
   inria: tiles=2025 (expected 2025), clusters=25 (expected 25) -> OK
   mass: tiles=40 (expected 40), clusters=10 (expected 10) -> OK
 
-Registry written to M5_AGAIN/training/factor_isolation/models.json
+Registry written to training/factor_isolation/models.json

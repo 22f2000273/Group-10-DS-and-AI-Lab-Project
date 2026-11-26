@@ -9,4 +9,4 @@ epoch 2/2 | step 8 | train_loss 1.1572 | val_loss 1.4134 | val_IoU 0.9934 | val_
 TEST whu: IoU 0.9868 F1 0.9934 (n=4 tiles)
 TEST inria: IoU 0.9868 F1 0.9934 (n=4 tiles)
 TEST mass: IoU 0.9780 F1 0.9889 (n=4 tiles)
-results.json written to M5_AGAIN/smoke/toy_runs/unet_mass_seed42/results.json
+results.json written to training/factor_isolation/smoke/toy_runs/unet_mass_seed42/results.json

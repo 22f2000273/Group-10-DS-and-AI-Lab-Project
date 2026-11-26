@@ -27,4 +27,4 @@ whu s43->inria [equal_GSD_control] GSD 0.3->0.3: cross 0.4033 after 0.4033 delta
 whu s43->mass [matched_gsd] GSD 1.0->0.3: cross 0.3847 after 0.2532 delta +0.00 pp fraction n/a (drop too small); in 0.8681
 whu s44->inria [equal_GSD_control] GSD 0.3->0.3: cross 0.2757 after 0.2757 delta +0.00 pp fraction 0.0; in 0.8453
 whu s44->mass [matched_gsd] GSD 1.0->0.3: cross 0.3560 after 0.2963 delta +0.00 pp fraction n/a (drop too small); in 0.8453
-findings: /home/bcilab/DSAI/repo/M5_AGAIN/training/factor_isolation/phase1_resolution.txt
+findings: /home/bcilab/DSAI/repo/training/factor_isolation/phase1_resolution.txt

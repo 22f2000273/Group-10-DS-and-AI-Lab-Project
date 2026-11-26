@@ -1,0 +1,22 @@
+Device: cuda (NVIDIA L40S)
+params: 31,037,633
+train tiles: 10530, validation tiles: 2025
+epoch 1/50 | step 1317 | train_loss 0.9486 | val_loss 0.9183 | val_IoU 0.4855 | val_F1 0.6536 | lr 3.00e-03 | 414.9s
+  -> best.pt saved (val IoU 0.4855)
+epoch 2/50 | step 2634 | train_loss 0.7801 | val_loss nan | val_IoU 0.5490 | val_F1 0.7088 | lr 2.99e-03 | 393.8s
+  -> best.pt saved (val IoU 0.5490)
+epoch 3/50 | step 3951 | train_loss 0.7228 | val_loss nan | val_IoU 0.4753 | val_F1 0.6443 | lr 2.97e-03 | 394.8s
+epoch 4/50 | step 5268 | train_loss 0.6619 | val_loss nan | val_IoU 0.2806 | val_F1 0.4383 | lr 2.95e-03 | 394.5s
+epoch 5/50 | step 6585 | train_loss 0.6366 | val_loss nan | val_IoU 0.3433 | val_F1 0.5112 | lr 2.93e-03 | 394.5s
+epoch 6/50 | step 7902 | train_loss 0.6229 | val_loss nan | val_IoU 0.2916 | val_F1 0.4515 | lr 2.89e-03 | 394.3s
+epoch 7/50 | step 9219 | train_loss 0.5823 | val_loss nan | val_IoU 0.5363 | val_F1 0.6982 | lr 2.86e-03 | 394.2s
+epoch 8/50 | step 10536 | train_loss 0.5649 | val_loss nan | val_IoU 0.4627 | val_F1 0.6327 | lr 2.81e-03 | 394.1s
+epoch 9/50 | step 11853 | train_loss 0.5541 | val_loss nan | val_IoU 0.4976 | val_F1 0.6646 | lr 2.77e-03 | 394.1s
+epoch 10/50 | step 13170 | train_loss 0.5353 | val_loss nan | val_IoU 0.5156 | val_F1 0.6804 | lr 2.71e-03 | 394.1s
+epoch 11/50 | step 14487 | train_loss 0.5105 | val_loss nan | val_IoU 0.3592 | val_F1 0.5286 | lr 2.66e-03 | 394.2s
+epoch 12/50 | step 15804 | train_loss 0.5474 | val_loss nan | val_IoU 0.3997 | val_F1 0.5711 | lr 2.59e-03 | 394.2s
+early stopping at epoch 12 (no val-IoU gain for 10 epochs)
+TEST whu: IoU 0.5745 F1 0.7297 (n=2416 tiles)
+TEST inria: IoU 0.5486 F1 0.7085 (n=2025 tiles)
+TEST mass: IoU 0.2629 F1 0.4163 (n=40 tiles)
+results.json written to /home/bcilab/DSAI/repo/runs/hpo/phase1_inria_lr3e3/results.json

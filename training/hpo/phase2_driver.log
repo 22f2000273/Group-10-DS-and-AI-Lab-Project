@@ -1,9 +1,0 @@
-LR* per dataset: {'whu': '3e-4', 'inria': '3e-4', 'mass': '3e-4'}
-[SKIP] mass wd1e2 — already DONE (val 0.6651)
-[SKIP] whu wd1e2 — already DONE (val 0.8987)
-[SKIP] inria wd1e2 — already DONE (val 0.7414)
-[SKIP] mass sgd — already DONE (val 0.6588)
-[SKIP] whu sgd — already DONE (val 0.8990)
-[START] inria sgd lr=1e-2
-[DONE] inria sgd: best_ep=45 val=0.7539 (329.7 min)
-PHASE2_COMPLETE

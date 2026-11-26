@@ -1,9 +1,9 @@
 # M4 Training Progress
 
-All runs are launched with `nohup` (log per run in `training/logs/`) and linger
+All runs are launched with `nohup` (log per run in `training/logs/m4/`) and linger
 is enabled for this user, so runs survive dropped connections. One run at a
 time. After every run: verify outputs, update `training/results_tracker.csv`,
-mark DONE here, write `training/summaries/<run_id>.txt`. Run outputs are never
+mark DONE here, write `training/summaries/m4/<run_id>.txt`. Run outputs are never
 deleted; checkpoints stay on the server (gitignored).
 
 ## Run table
@@ -29,7 +29,7 @@ deleted; checkpoints stay on the server (gitignored).
 | 16 | 5 | subset/unet_whu_subset548_s2 | 548-tile subset control | DONE (best epoch 48, val IoU 0.8317; test: whu 0.8230, inria 0.2390, mass 0.3679; 25 min) |
 | 17 | 5 | subset/unet_whu_subset548_s3 | 548-tile subset control | DONE (best epoch 49, val IoU 0.8221; test: whu 0.8010, inria 0.2504, mass 0.3234; 25 min) |
 
-## Baseline matrix (Phase 2, seed 42) — training/matrices/baseline_seed42/
+## Baseline matrix (Phase 2, seed 42) — training/matrices/m4/baseline_seed42/
 
 IoU:
 | train\test | whu | inria | mass |
@@ -45,7 +45,7 @@ RTD %:
 | inria | 2.79 | 0.0000 | 57.42 |
 | mass | 14.67 | 70.07 | 0.0000 |
 
-## Equal-budget matrix (Phase 4, Protocol B, B=3450 steps) — training/matrices/equal_budget/
+## Equal-budget matrix (Phase 4, Protocol B, B=3450 steps) — training/matrices/m4/equal_budget/
 
 IoU:
 | train\test | whu | inria | mass |

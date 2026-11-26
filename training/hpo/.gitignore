@@ -1,9 +1,0 @@
-# Weights and caches stay on the server — never commit
-*.pt
-# Re-include small text artefacts under runs/ (root .gitignore ignores runs/ globally)
-!runs/
-!runs/hpo/
-!runs/hpo/*/
-!runs/hpo/*/*.json
-!runs/hpo/*/*.csv
-!runs/hpo/*/*.log
