@@ -15,7 +15,19 @@ RUNS = REPO / "runs"
 DS = ("mass", "whu", "inria")
 
 
-def load(p):
+def load_any(p):
+    """Read log.csv, or a train.py stdout log when a run was stopped early."""
+    if str(p).endswith(".log"):
+        import re
+        e, vi, tl, vl = [], [], [], []
+        for line in open(p):
+            if not line.startswith("epoch"):
+                continue
+            e.append(int(re.search(r"epoch (\d+)/", line).group(1)))
+            vi.append(float(re.search(r"val_IoU ([\d.]+)", line).group(1)))
+            tl.append(float(re.search(r"train_loss ([\d.]+)", line).group(1)))
+            vl.append(float(re.search(r"val_loss ([\d.]+|nan|inf)", line).group(1)))
+        return e, vi, tl, vl
     rows = list(csv.DictReader(open(p)))
     return ([int(r["epoch"]) for r in rows],
             [float(r["val_iou"]) for r in rows],
@@ -29,7 +41,7 @@ def panels(name, title, series_by_ds, ylabel="Validation IoU", ylim=(0, 1), loss
         for label, path, key in series_by_ds.get(ds, []):
             if not Path(path).exists():
                 continue
-            e, vi, tl, vl = load(path)
+            e, vi, tl, vl = load_any(path)
             ys = (tl if key == "train" else vl if key == "val" else vi)
             ax.plot(e, ys, label=label, lw=1.2)
         ax.set_xlabel("Epoch"); ax.set_title(ds.upper())
@@ -80,4 +92,65 @@ loss = {ds: [("train loss", hp(f"phase1_{ds}_lr3e4") if ds != "inria" else hp("p
 panels("combined_m4hpo_loss.png", "M4 HPO — training/validation loss of selected configuration",
        loss, ylabel="Loss", ylim=None)
 
-print("combined figures:", sorted(p.name for p in OUT.glob("combined_*.png")))
+# ---- ALL experiments in one place: M4 + M4 HPO + optional ------------------
+import json
+
+COLORS = {"m4": "tab:blue", "m4hpo": "tab:orange", "optional": "tab:green"}
+all_runs = []
+for folder in ("baseline", "seeds", "equal_budget", "subset"):
+    for d in sorted((RUNS / folder).glob("*")):
+        if (d / "log.csv").exists() and (d / "config.json").exists():
+            cfg = json.loads((d / "config.json").read_text())
+            all_runs.append(("m4", cfg.get("train_set"), d.name, d / "log.csv", False))
+for d in sorted((RUNS / "hpo").glob("*")):
+    if d.name.startswith("phase0_"):
+        continue
+    logfile = d / "log.csv"
+    if not logfile.exists():
+        stdout = d.parent / f"{d.name}.log"
+        if stdout.exists(): logfile = stdout
+    if not logfile.exists():
+        continue
+    if (d / "config.json").exists():
+        cfg = json.loads((d / "config.json").read_text()); ds = cfg.get("train_set")
+    else:
+        ds = d.name.split("_")[-1]  # stopped run: infer from folder name
+    if ds in DS:
+        all_runs.append(("m4hpo", ds, d.name, logfile, False))
+for d in sorted((RUNS / "optional").glob("*")):
+    if d.name.startswith(("DRY_", "variant_dryrun")) or not (d / "log.csv").exists() \
+       or not (d / "config.json").exists():
+        continue
+    cfg = json.loads((d / "config.json").read_text())
+    all_runs.append(("optional", cfg.get("train_set"), d.name, d / "log.csv",
+                     d.name.startswith("FOCAL_")))  # buggy focal runs shown dashed
+
+KEY = {"iou": 1, "train": 2, "val": 3}
+
+
+def plot_all(fname, key, title, only=None):
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.2), sharey=(key == "iou"))
+    for ax, ds in zip(axes, DS):
+        for group, dset, label, path, invalid in all_runs:
+            if dset != ds or (only and group != only):
+                continue
+            e, vi, tl, vl = load_any(path)
+            ax.plot(e, (vi if key == "iou" else tl if key == "train" else vl),
+                    lw=0.9, alpha=0.85, color="gray" if invalid else COLORS[group],
+                    ls="--" if invalid else "-", label=label)
+        ax.set_xlabel("Epoch"); ax.set_title(ds.upper()); ax.grid(alpha=0.3)
+        if key == "iou": ax.set_ylim(0, 1)
+        handles, labels = ax.get_legend_handles_labels()
+        if handles: ax.legend(handles, labels, fontsize=4, ncol=2, loc="lower right")
+    axes[0].set_ylabel("Validation IoU" if key == "iou" else "Loss")
+    fig.suptitle(title, fontsize=11)
+    fig.tight_layout(); fig.savefig(OUT / fname, dpi=140); plt.close(fig)
+
+
+plot_all("combined_all_val_iou.png", "iou",
+         "ALL experiments — validation IoU (M4 blue, M4 HPO orange, optional green; dashed = invalid buggy focal)")
+plot_all("combined_all_train_loss.png", "train", "ALL experiments — training loss")
+plot_all("combined_all_val_loss.png", "val", "ALL experiments — validation loss (BCE+Dice in every run)")
+plot_all("combined_optional_val_iou.png", "iou", "Optional experiments only — validation IoU",
+         only="optional")
+print(f"combined figures ({len(all_runs)} runs):", sorted(p.name for p in OUT.glob("combined_*.png")))

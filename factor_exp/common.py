@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared model/reference/findings helpers for the M5_AGAIN phase scripts."""
+"""Shared model/reference/findings helpers for the factor_exp phase scripts."""
 from __future__ import annotations
 
 import json

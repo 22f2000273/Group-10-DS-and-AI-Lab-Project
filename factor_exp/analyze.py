@@ -27,9 +27,9 @@ from factor_exp.config import OUT, load_config  # noqa: E402
 
 CFG = load_config()
 SMOKE = os.environ.get("M5_SMOKE") == "1"
-TABLES = ROOT / "smoke" / "results" if SMOKE else OUT / "tables"
-FIG = ROOT / "smoke" / "figures" if SMOKE else OUT / "figures"
-FIND = ROOT / "smoke" / "smoke_analysis.txt" if SMOKE else OUT / "phase5_analysis.txt"
+TABLES = OUT / "smoke" / "results" if SMOKE else OUT / "tables"
+FIG = OUT / "smoke" / "figures" if SMOKE else OUT / "figures"
+FIND = OUT / "smoke" / "smoke_analysis.txt" if SMOKE else OUT / "phase5_analysis.txt"
 B = int(os.environ.get("M5_BOOTSTRAP_B", CFG["bootstrap"]["B"]))
 CAPTION = "Sensitivity to an intervention, not proof of cause."
 

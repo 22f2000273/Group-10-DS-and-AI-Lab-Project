@@ -17,7 +17,7 @@ from factor_exp.metrics_ext import fraction_recovered  # noqa: E402
 from factor_exp.runner import evaluate_condition, write_row  # noqa: E402
 from src.models.model import build_model  # noqa: E402
 
-TOY = ROOT / "smoke"
+TOY = OUT / "smoke"
 RES = TOY / "results"
 MODELS = {}
 for ds in ("whu", "inria", "mass"):

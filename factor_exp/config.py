@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared config/path helper for M5_AGAIN (never modifies existing files)."""
+"""Shared config/path helper for factor_exp (never modifies existing files)."""
 from __future__ import annotations
 
 import os

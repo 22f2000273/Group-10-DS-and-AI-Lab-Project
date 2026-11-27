@@ -12,7 +12,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 
 META = Path("/home/bcilab/DSAI/prepared_dataset/metadata.csv")
-OUT = REPO / "M5_AGAIN" / "training" / "factor_isolation"
+OUT = REPO / "training" / "factor_isolation"
 DATASETS = ("whu", "inria", "mass")
 EXPECTED_CLUSTERS = {"whu": 2416, "inria": 25, "mass": 10}
 EXPECTED_TILES = {"whu": 2416, "inria": 2025, "mass": 40}
@@ -89,7 +89,7 @@ def main():
     for ds in DATASETS:
         if clusters[ds] != EXPECTED_CLUSTERS[ds] or tiles[ds] != EXPECTED_TILES[ds]:
             lines.append(f"STOP: cluster/tile count mismatch for {ds}")
-    lines.append("Registry written to M5_AGAIN/training/factor_isolation/models.json")
+    lines.append("Registry written to training/factor_isolation/models.json")
     (OUT / "step0_registry.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     if any(clusters[ds] != EXPECTED_CLUSTERS[ds] or tiles[ds] != EXPECTED_TILES[ds] for ds in DATASETS):

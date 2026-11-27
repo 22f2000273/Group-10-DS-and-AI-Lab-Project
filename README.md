@@ -11,6 +11,8 @@ We train one standard model — a plain **U-Net trained from scratch** — separ
 
 **Research question:** *To what extent can differences in image resolution, appearance, and annotation boundaries help explain cross-dataset performance degradation in rooftop segmentation, and what limitations remain in attributing the degradation to individual factors?*
 
+The work has three completed parts: **M4** (original common-settings runs), **M4-HPO** (per-dataset tuning by validation IoU, with a second transfer matrix) and **M5** (test-time factor isolation on frozen models).
+
 ## Objectives
 
 1. **Measure** the cross-dataset performance drop with a fixed model and a fixed protocol (the 3 × 3 train/test transfer matrix), and investigate how sensitive the scores are to three dataset properties: image resolution, appearance, and annotation boundaries.
@@ -37,29 +39,40 @@ The AIRS dataset is held as a deferred, test-only set and has not been used so f
 - **Relative Transfer Drop (RTD):** RTD = (in-domain IoU − cross-dataset IoU) / in-domain IoU × 100% — the percentage of its own score that a model loses on another dataset.
 - **Controls (Milestone 4):** seed repeats (42/43/44) for stability; an **equal-budget control (Protocol B)** in which WHU and Inria are stopped at exactly 3,450 optimiser steps (the number the Massachusetts baseline completed), separating the effect of training amount; and a **subset-size control** (WHU and Inria trained on random 548-tile subsets, three draws each), separating the effect of dataset size.
 - **Supplementary comparisons (kept separate from the main matrix):** a U-Net with an ImageNet pre-trained ResNet-34 encoder (segmentation-models-pytorch), a focal-loss variant (focal γ = 2.0 + Dice), and inference-latency measurements.
-- **Validity rules:** identical settings for every run; model selection on the validation split only, never on test; test splits evaluated once, after training; splits fixed at source-image level.
+- **Per-dataset tuning (M4-HPO):** for each dataset separately, a small search over learning rate (3e-4, 3e-3; baseline 1e-3 reused), weight decay (1e-2) and optimizer (SGD momentum 0.9 at lr 1e-2). The winning configuration per dataset was chosen by **validation IoU only** and retrained with seeds 43 and 44.
+- **Factor isolation (M5):** frozen models, test images or reference masks changed one factor at a time; recovery under matching is measured, not causation claimed.
+- **Validity rules:** identical settings for every run in a given experiment; model selection on the validation split only, never on test; test splits evaluated once, after training; splits fixed at source-image level.
 
 ## Repository structure
 
 ```
-src/
-  data/         dataset loading and data checks (dataset.py, check_data.py)
-  models/       U-Net model definition (model.py)
-  evaluation/   training, evaluation, metrics and matrix building
-                (train.py, evaluate.py, metrics.py, make_matrix.py)
-tests/          automated tests (pytest, 12 tests)
-evidence/       smoke-test evidence (logs, configs, matrices) proving the pipeline runs end to end
-training/       Milestone 4 training record (see training/README.md for the index):
-  results_tracker.csv   every run, its settings and its test scores
-  summaries/            one summary file per run + the subset-control summary
-  matrices/             baseline and equal-budget IoU / RTD matrices
-  logs/                 per-run training logs
-  plots/                training curves and result figures (with PLOTS.md index)
-  optional/             ResNet-34 variant, focal-loss comparison and latency results
-  hpo/                  per-dataset tuning and the second transfer matrix (see hpo/README.md)
-  factor_isolation/     Milestone 5 factor-isolation study
-docs/           milestone reports (Milestone 1–3 PDFs; Milestone 4 report to be added)
-notebooks/      EDA.ipynb and Preprocessing.ipynb from Milestone 2
+README.md       project overview, setup, how to run and key results
+src/            reusable code (see src/README.md for the full tree)
+  data/         dataset loading, data checks, toy-data generator
+  models/       U-Net / smp ResNet-34 variant definition (model.py)
+  evaluation/   train.py, evaluate.py, metrics.py, make_matrix.py,
+                generate_plots.py, generate_combined_plots.py
+  factor_exp/   M5 factor-isolation package (test-time only)
+configs/        model.yaml, train.yaml, inference.yaml, factors.yaml
+tests/          24 pytest tests (including the factor_exp tests)
+evidence/       smoke-test evidence (logs, configs, matrices)
+training/       ALL experiment records — see training/README.md for the full map:
+  README.md             folder tree + explanation of every subfolder
+  all_results_tracker.csv   combined master table: 17 M4 + 21 M4-HPO runs
+  results_tracker.csv       original 18-run M4 table
+  figures/                  combined_* curves at root; m4/ (8 figures),
+                            m4hpo/ (2), optional/, factor_isolation/ figures inside there
+  logs/                     m4/{seed42,seed43,seed44,equal_budget,subset,probe}/,
+                            m4hpo/{lr,weight_decay,sgd,seeds}/, optional/
+  summaries/                m4/ (one card per run), m4hpo/ (HPO reports + README),
+                            optional/ (FINAL_REPORT, latency, variant/focal summaries)
+  matrices/                 m4/ (original IoU+RTD), m4hpo/ (optimised + comparison),
+                            optional/ (variant + focal matrices)
+  factor_isolation/         M5 study: phase reports, tables/, figures/, smoke/
+docs/           milestone reports 1–4, architecture diagram, presentation, manual
+notebooks/      EDA, preprocessing, model experiments and evaluation notebooks
+app/            deployment interface (to be completed in the deployment phase)
+models/         README explaining that checkpoints live on the server, not in git
 ```
 
 Trained checkpoints (`best.pt`, ~119 MB each) exceed GitHub file limits and are kept on the team server only; every run's exact configuration (`config.json`) and per-epoch record (`log.csv`) are preserved with the run outputs on the server, and all reported numbers are reproduced in `training/`.
@@ -92,7 +105,7 @@ bash smoke_test.sh                 # uses built-in toy data
 bash smoke_test.sh /path/to/data_root   # or check the real prepared data
 ```
 
-Expected result: 15 acceptance checks — 13 pass, 1 warning (metadata cross-check), 1 skipped (optional variant library); `pytest` 12 passed. Evidence from our run is in `evidence/smoke_test/`.
+Current result: `bash smoke_test.sh` reports **ALL PASSED**; `pytest` reports **24 passed**. Earlier versions of the script printed "13 pass, 1 warning, 1 skipped" with 12 tests; the newer numbers include the M4-HPO/M5 additions. Evidence is in `evidence/smoke_test/`.
 
 **One baseline training run** (Milestone 4 protocol):
 
@@ -109,9 +122,11 @@ Useful additional flags: `--max_steps N` (equal-budget control), `--subset_size 
 
 Each run writes `config.json` (all settings and library versions), `log.csv` (per-epoch record), `best.pt` / `last.pt` (checkpoints) and `results.json` (test metrics on all three datasets). The transfer matrices are then built with `src/evaluation/make_matrix.py`.
 
-## Key results (Milestone 4)
+## Key results
 
-Test IoU of the baseline models (rows: trained on; columns: tested on):
+### M4 — original common-settings models (seed 42)
+
+Test IoU (rows: trained on; columns: tested on):
 
 | Train \ Test | WHU | Inria | Massachusetts |
 |---|---|---|---|
@@ -119,16 +134,34 @@ Test IoU of the baseline models (rows: trained on; columns: tested on):
 | Inria | 0.6968 | 0.7169 | 0.3052 |
 | Massachusetts | 0.5687 | 0.1995 | 0.6665 |
 
-Relative Transfer Drop: four of the six cross-dataset pairs lose **54–70%** of their in-domain score. The two exceptions are both tested on WHU (Inria → WHU 2.79%, Massachusetts → WHU 14.67%), which suggests WHU is the easiest of the three test sets; the reason has not been tested yet and is examined in Milestone 5.
+Relative Transfer Drop: four of the six cross-dataset pairs lose **54–70%** of their in-domain score. The two exceptions are both tested on WHU (Inria → WHU 2.79%, Massachusetts → WHU 14.67%), which suggests WHU is the easiest of the three test sets.
 
 What the controls showed:
 
 - **Training amount is not the explanation.** At an equal budget of 3,450 steps, in-domain IoU fell to 0.8015 (WHU) and 0.6314 (Inria), but the cross-dataset drop remained large (e.g. WHU → Inria 0.2453, a 69.4% drop).
 - **Dataset size explains only part of it.** With 548-tile subsets, in-domain IoU fell by ≈ 7.6 points (WHU) and ≈ 13.3 points (Inria); even at equal size *and* equal steps, cross-dataset scores stayed far below in-domain scores.
-- **Neither pre-training nor the loss changes the picture.** The ResNet-34 variant stayed within ~1.5 IoU points of the baseline in-domain and showed the same large transfer drop; the (corrected) focal loss was tied with the baseline on WHU and Massachusetts and clearly lower on Inria. BCE + Dice therefore remains the final loss.
-- **Speed:** the selected checkpoints need ≈ 7.9 ms per 512 × 512 tile (≈ 126 tiles/second, batch size 1).
+- **Neither pre-training nor the loss changes the picture.** The ResNet-34 variant stayed within ~1.5 IoU points in-domain and showed the same large transfer drop; the corrected focal loss was tied with the baseline on WHU and Massachusetts and clearly lower on Inria. BCE + Dice therefore remains the default loss.
+- **Speed:** the checkpoints need ≈ 7.9 ms per 512 × 512 tile (≈ 126 tiles/second, batch size 1).
 
-Full numbers: `training/matrices/` (baseline and equal-budget matrices), `training/summaries/subset_control_summary.txt`, `training/optional/` (variant matrix, focal matrix, latency).
+### M4-HPO — per-dataset tuning (selected models, seed 42)
+
+Selected by validation IoU, then retrained with seeds 43/44: WHU → AdamW lr 3e-4, wd 1e-4 (best val IoU 0.9014); Inria → SGD lr 1e-2, momentum 0.9, wd 1e-4 (0.7539); Massachusetts → AdamW lr 3e-4, wd 1e-4 (0.6656). These tuned models are the recommended setting for future work; the common-settings runs above remain the controlled comparison.
+
+Test IoU of the selected models:
+
+| Train \ Test | WHU | Inria | Massachusetts |
+|---|---|---|---|
+| WHU | 0.8783 | 0.4022 | 0.3698 |
+| Inria | 0.7313 | 0.7394 | 0.3083 |
+| Massachusetts | 0.5670 | 0.1952 | 0.6866 |
+
+In-domain test IoU improved for all three datasets (+1.59 WHU, +2.25 Inria, +2.01 Massachusetts points). Cross-dataset scores did **not** improve: the largest RTD reduction was only −3.15 points (WHU → Inria) and the largest RTD increase was +3.79 points (WHU → Massachusetts). The transfer gap is therefore not explained by the common training settings.
+
+### M5 — factor isolation (frozen models, test-time only)
+
+Resolution was the factor the score was most sensitive to; matching GSD recovered part of the Inria → Massachusetts drop (up to ~42%), while matching appearance recovered little and the self-match placebo sometimes moved scores in the wrong direction. Combining both factors left a large unexplained residual. These are measurements of sensitivity and recovery under matching, not causal attributions.
+
+Full records: `training/all_transfer_matrix.csv` (all 48 tried models × 3 test sets, IoU and RTD), `training/all_results_tracker.csv` (all M4 + M4-HPO runs), `training/matrices/m4/`, `training/matrices/m4hpo/`, `training/summaries/m4/subset_control_summary.txt`, `training/summaries/optional/` (variant/focal/latency reports), `training/figures/` (combined curves), and `training/factor_isolation/` (M5 tables, figures and phase reports).
 
 ## Progress
 
@@ -137,8 +170,9 @@ Full numbers: `training/matrices/` (baseline and equal-budget matrices), `traini
 | M1 (22 Oct 2026) | Problem formulation and project plan | Complete |
 | M2 (29 Oct 2026) | Dataset preparation (23,372 tiles, verified) | Complete |
 | M3 (5 Nov 2026) | Model and experiment design; pipeline implemented and smoke-tested | Complete |
-| M4 (19 Nov 2026) | Model training: 17 main runs + supplementary comparisons | Complete |
-| M5 (26 Nov 2026) | Factor-sensitivity experiments (resolution, appearance, annotation boundaries) and error analysis on the frozen baseline checkpoints — no retraining | In progress |
+| M4 (19 Nov 2026) | Model training: 18 main runs + supplementary comparisons (variant, focal loss, latency) | Complete |
+| M4 follow-up (26 Nov 2026) | Per-dataset hyperparameter tuning, seed retraining and second transfer matrix | Complete |
+| M5 (26 Nov 2026) | Factor-sensitivity and factor-isolation experiments on frozen models — no retraining | Complete |
 | M6 (10 Dec 2026) | Final synthesis and reporting | Planned |
 
 ## Team

@@ -1,0 +1,24 @@
+# Extra HPO comparison — SGD at lr 3e-4 (seed 42)
+
+Added after the main HPO study as a negative control. Everything else follows
+Protocol A: U-Net from scratch, BCE+Dice, batch 8, full 512x512 tiles,
+50 epochs max, patience 10 on validation IoU, cosine schedule, flips + 90°
+rotations, threshold 0.5, AMP off, weight decay 1e-4.
+
+Selection is by best validation IoU ONLY. These runs are recorded as an
+additional comparison; none of them beat the selected configuration, so the
+selected models and the second transfer matrix are unchanged.
+
+| Dataset | Best epoch | Best val IoU | Selected config val IoU | M4 baseline val IoU | Status |
+|---|---|---|---|---|---|
+| Mass | 49 | 0.5304 | 0.6656 (AdamW 3e-4) | 0.6569 | DONE (50 epochs, results.json written) |
+| WHU | 48 | 0.8522 | 0.9014 (AdamW 3e-4) | 0.8851 | DONE (50 epochs, results.json written) |
+| Inria | 40 | 0.7112 | 0.7539 (SGD 1e-2) | 0.7293 | STOPPED at epoch 40 by team decision; no results.json / test scores |
+
+Interpretation: SGD with a small learning rate underfits within 50 epochs;
+its validation IoU stayed below both the original baseline and the tuned
+selection on all three datasets. This supports, rather than changes, the
+earlier selection. Results were recorded but never used to reselect models.
+
+Logs: `training/logs/m4hpo/sgd/extra_sgd3e4_*.csv` / `.log`. Per-run outputs
+are on the server under `runs/hpo/extra_sgd3e4_<dataset>/`.

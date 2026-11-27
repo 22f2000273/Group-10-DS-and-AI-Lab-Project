@@ -16,9 +16,13 @@ training/
 ├── all_results_tracker.csv   ← COMBINED master table: 17 M4 + 18 M4HPO runs
 │
 ├── figures/
-│   ├── combined_m4_all_runs.png       ← all M4 seed/settings val-IoU curves
+│   ├── combined_all_val_iou.png       ← ALL 48 runs: M4 + M4HPO + optional (incl. extra SGD 3e-4)
+│   ├── combined_all_train_loss.png    ← ALL runs: training loss
+│   ├── combined_all_val_loss.png      ← ALL runs: validation loss (BCE+Dice)
+│   ├── combined_optional_val_iou.png  ← variant / focal / fixed-focal curves only
+│   ├── combined_m4_all_runs.png       ← M4 seeds/settings val-IoU curves
 │   ├── combined_m4hpo_lr.png          ← LR 3e-4 / 3e-3 vs baseline
-│   ├── combined_m4hpo_wd_sgd.png      ← weight decay 1e-2 + SGD 1e-2
+│   ├── combined_m4hpo_wd_sgd.png      ← weight decay 1e-2 + SGD 1e-2 / 3e-4
 │   ├── combined_m4hpo_seeds.png       ← selected config with seeds 42/43/44
 │   ├── combined_m4hpo_loss.png        ← train/val loss of selected configs
 │   ├── m4/          ← 8 original M4 figures + PLOTS.md (figure index)

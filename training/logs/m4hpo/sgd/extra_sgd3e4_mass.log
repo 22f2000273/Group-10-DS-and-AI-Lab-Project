@@ -1,0 +1,78 @@
+Device: cuda (NVIDIA L40S)
+params: 31,037,633
+train tiles: 548, validation tiles: 16
+epoch 1/50 | step 69 | train_loss 1.4197 | val_loss 1.3056 | val_IoU 0.1848 | val_F1 0.3120 | lr 3.00e-04 | 40.9s
+  -> best.pt saved (val IoU 0.1848)
+epoch 2/50 | step 138 | train_loss 1.2582 | val_loss 1.1690 | val_IoU 0.1644 | val_F1 0.2824 | lr 2.99e-04 | 20.1s
+epoch 3/50 | step 207 | train_loss 1.1599 | val_loss 1.0701 | val_IoU 0.3109 | val_F1 0.4744 | lr 2.97e-04 | 20.2s
+  -> best.pt saved (val IoU 0.3109)
+epoch 4/50 | step 276 | train_loss 1.0873 | val_loss 0.9916 | val_IoU 0.3406 | val_F1 0.5081 | lr 2.95e-04 | 20.3s
+  -> best.pt saved (val IoU 0.3406)
+epoch 5/50 | step 345 | train_loss 1.0391 | val_loss 0.9420 | val_IoU 0.3521 | val_F1 0.5208 | lr 2.93e-04 | 20.3s
+  -> best.pt saved (val IoU 0.3521)
+epoch 6/50 | step 414 | train_loss 1.0129 | val_loss 0.9201 | val_IoU 0.3705 | val_F1 0.5407 | lr 2.89e-04 | 20.3s
+  -> best.pt saved (val IoU 0.3705)
+epoch 7/50 | step 483 | train_loss 0.9904 | val_loss 0.8935 | val_IoU 0.3530 | val_F1 0.5218 | lr 2.86e-04 | 20.3s
+epoch 8/50 | step 552 | train_loss 0.9741 | val_loss 0.8670 | val_IoU 0.3772 | val_F1 0.5478 | lr 2.81e-04 | 20.3s
+  -> best.pt saved (val IoU 0.3772)
+epoch 9/50 | step 621 | train_loss 0.9523 | val_loss 0.8326 | val_IoU 0.4098 | val_F1 0.5814 | lr 2.77e-04 | 20.3s
+  -> best.pt saved (val IoU 0.4098)
+epoch 10/50 | step 690 | train_loss 0.9427 | val_loss 0.8277 | val_IoU 0.3735 | val_F1 0.5438 | lr 2.71e-04 | 20.3s
+epoch 11/50 | step 759 | train_loss 0.9271 | val_loss 0.7935 | val_IoU 0.4195 | val_F1 0.5911 | lr 2.66e-04 | 20.3s
+  -> best.pt saved (val IoU 0.4195)
+epoch 12/50 | step 828 | train_loss 0.9193 | val_loss 0.8136 | val_IoU 0.3860 | val_F1 0.5570 | lr 2.59e-04 | 20.3s
+epoch 13/50 | step 897 | train_loss 0.9098 | val_loss 0.7792 | val_IoU 0.4061 | val_F1 0.5776 | lr 2.53e-04 | 20.3s
+epoch 14/50 | step 966 | train_loss 0.8967 | val_loss 0.7626 | val_IoU 0.4233 | val_F1 0.5948 | lr 2.46e-04 | 20.2s
+  -> best.pt saved (val IoU 0.4233)
+epoch 15/50 | step 1035 | train_loss 0.8901 | val_loss 0.7903 | val_IoU 0.3892 | val_F1 0.5604 | lr 2.38e-04 | 20.2s
+epoch 16/50 | step 1104 | train_loss 0.8765 | val_loss 0.7482 | val_IoU 0.4255 | val_F1 0.5970 | lr 2.30e-04 | 20.2s
+  -> best.pt saved (val IoU 0.4255)
+epoch 17/50 | step 1173 | train_loss 0.8760 | val_loss 0.7405 | val_IoU 0.4223 | val_F1 0.5939 | lr 2.22e-04 | 20.2s
+epoch 18/50 | step 1242 | train_loss 0.8639 | val_loss 0.7312 | val_IoU 0.4341 | val_F1 0.6054 | lr 2.14e-04 | 20.2s
+  -> best.pt saved (val IoU 0.4341)
+epoch 19/50 | step 1311 | train_loss 0.8566 | val_loss 0.7112 | val_IoU 0.4516 | val_F1 0.6222 | lr 2.05e-04 | 20.2s
+  -> best.pt saved (val IoU 0.4516)
+epoch 20/50 | step 1380 | train_loss 0.8516 | val_loss 0.6759 | val_IoU 0.4790 | val_F1 0.6477 | lr 1.96e-04 | 20.2s
+  -> best.pt saved (val IoU 0.4790)
+epoch 21/50 | step 1449 | train_loss 0.8506 | val_loss 0.6961 | val_IoU 0.4641 | val_F1 0.6339 | lr 1.87e-04 | 20.2s
+epoch 22/50 | step 1518 | train_loss 0.8460 | val_loss 0.6838 | val_IoU 0.4772 | val_F1 0.6461 | lr 1.78e-04 | 20.2s
+epoch 23/50 | step 1587 | train_loss 0.8395 | val_loss 0.7028 | val_IoU 0.4414 | val_F1 0.6124 | lr 1.69e-04 | 20.2s
+epoch 24/50 | step 1656 | train_loss 0.8275 | val_loss 0.6548 | val_IoU 0.4932 | val_F1 0.6606 | lr 1.59e-04 | 20.2s
+  -> best.pt saved (val IoU 0.4932)
+epoch 25/50 | step 1725 | train_loss 0.8271 | val_loss 0.6632 | val_IoU 0.4978 | val_F1 0.6647 | lr 1.50e-04 | 20.2s
+  -> best.pt saved (val IoU 0.4978)
+epoch 26/50 | step 1794 | train_loss 0.8228 | val_loss 0.6568 | val_IoU 0.4926 | val_F1 0.6600 | lr 1.41e-04 | 20.2s
+epoch 27/50 | step 1863 | train_loss 0.8171 | val_loss 0.6362 | val_IoU 0.4954 | val_F1 0.6626 | lr 1.31e-04 | 20.2s
+epoch 28/50 | step 1932 | train_loss 0.8138 | val_loss 0.6331 | val_IoU 0.4968 | val_F1 0.6638 | lr 1.22e-04 | 20.2s
+epoch 29/50 | step 2001 | train_loss 0.8090 | val_loss 0.6292 | val_IoU 0.5022 | val_F1 0.6686 | lr 1.13e-04 | 20.2s
+  -> best.pt saved (val IoU 0.5022)
+epoch 30/50 | step 2070 | train_loss 0.8066 | val_loss 0.6131 | val_IoU 0.5149 | val_F1 0.6798 | lr 1.04e-04 | 20.2s
+  -> best.pt saved (val IoU 0.5149)
+epoch 31/50 | step 2139 | train_loss 0.8018 | val_loss 0.6493 | val_IoU 0.4925 | val_F1 0.6600 | lr 9.48e-05 | 20.2s
+epoch 32/50 | step 2208 | train_loss 0.8026 | val_loss 0.6317 | val_IoU 0.5037 | val_F1 0.6700 | lr 8.61e-05 | 20.2s
+epoch 33/50 | step 2277 | train_loss 0.7937 | val_loss 0.6128 | val_IoU 0.5252 | val_F1 0.6887 | lr 7.77e-05 | 20.2s
+  -> best.pt saved (val IoU 0.5252)
+epoch 34/50 | step 2346 | train_loss 0.7955 | val_loss 0.6202 | val_IoU 0.5213 | val_F1 0.6853 | lr 6.96e-05 | 20.2s
+epoch 35/50 | step 2415 | train_loss 0.7888 | val_loss 0.6208 | val_IoU 0.5009 | val_F1 0.6675 | lr 6.18e-05 | 20.2s
+epoch 36/50 | step 2484 | train_loss 0.7877 | val_loss 0.6164 | val_IoU 0.5087 | val_F1 0.6743 | lr 5.44e-05 | 20.2s
+epoch 37/50 | step 2553 | train_loss 0.7917 | val_loss 0.5987 | val_IoU 0.5227 | val_F1 0.6866 | lr 4.73e-05 | 20.2s
+epoch 38/50 | step 2622 | train_loss 0.7877 | val_loss 0.6023 | val_IoU 0.5247 | val_F1 0.6883 | lr 4.07e-05 | 20.2s
+epoch 39/50 | step 2691 | train_loss 0.7888 | val_loss 0.6018 | val_IoU 0.5222 | val_F1 0.6862 | lr 3.44e-05 | 20.2s
+epoch 40/50 | step 2760 | train_loss 0.7863 | val_loss 0.6004 | val_IoU 0.5214 | val_F1 0.6854 | lr 2.86e-05 | 20.2s
+epoch 41/50 | step 2829 | train_loss 0.7793 | val_loss 0.6030 | val_IoU 0.5152 | val_F1 0.6801 | lr 2.34e-05 | 20.2s
+epoch 42/50 | step 2898 | train_loss 0.7808 | val_loss 0.6026 | val_IoU 0.5236 | val_F1 0.6873 | lr 1.86e-05 | 20.2s
+epoch 43/50 | step 2967 | train_loss 0.7802 | val_loss 0.5958 | val_IoU 0.5263 | val_F1 0.6896 | lr 1.43e-05 | 20.2s
+  -> best.pt saved (val IoU 0.5263)
+epoch 44/50 | step 3036 | train_loss 0.7806 | val_loss 0.5996 | val_IoU 0.5240 | val_F1 0.6877 | lr 1.05e-05 | 20.2s
+epoch 45/50 | step 3105 | train_loss 0.7769 | val_loss 0.5998 | val_IoU 0.5215 | val_F1 0.6855 | lr 7.34e-06 | 20.2s
+epoch 46/50 | step 3174 | train_loss 0.7764 | val_loss 0.5994 | val_IoU 0.5192 | val_F1 0.6835 | lr 4.71e-06 | 20.2s
+epoch 47/50 | step 3243 | train_loss 0.7770 | val_loss 0.5974 | val_IoU 0.5255 | val_F1 0.6890 | lr 2.66e-06 | 20.2s
+epoch 48/50 | step 3312 | train_loss 0.7797 | val_loss 0.6012 | val_IoU 0.5273 | val_F1 0.6905 | lr 1.18e-06 | 20.2s
+  -> best.pt saved (val IoU 0.5273)
+epoch 49/50 | step 3381 | train_loss 0.7711 | val_loss 0.5936 | val_IoU 0.5304 | val_F1 0.6931 | lr 2.96e-07 | 20.2s
+  -> best.pt saved (val IoU 0.5304)
+epoch 50/50 | step 3450 | train_loss 0.7759 | val_loss 0.5977 | val_IoU 0.5243 | val_F1 0.6879 | lr 0.00e+00 | 20.2s
+TEST whu: IoU 0.3968 F1 0.5682 (n=2416 tiles)
+TEST inria: IoU 0.1222 F1 0.2178 (n=2025 tiles)
+TEST mass: IoU 0.4787 F1 0.6474 (n=40 tiles)
+results.json written to /home/bcilab/DSAI/repo/runs/hpo/extra_sgd3e4_mass/results.json

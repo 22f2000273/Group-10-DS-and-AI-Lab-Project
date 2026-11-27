@@ -1,10 +1,10 @@
-# M5 factor-isolation package (NEW files only; all under M5_AGAIN/)
+# M5 factor-isolation package (NEW files only; package at src/factor_exp/)
 
 Test-time-only study: when a dataset difference is MATCHED, how much of the
 cross-dataset IoU drop is recovered? No retraining; models/checkpoints frozen.
 
 All outputs (config, subsets, caches, tables, figures, findings) live in
-`M5_AGAIN/training/factor_isolation/`. Nothing writes to the original
+`training/factor_isolation/`. Nothing writes to the original
 `training/factor_sensitivity/` or `m5/`.
 
 ## Modules
@@ -18,7 +18,7 @@ All outputs (config, subsets, caches, tables, figures, findings) live in
 - `run_phase0_identity.py` … `run_phase4_combined.py` — one phase per script, each stops after writing its findings file
 - `analyze.py` — PHASE 5: bootstrap CIs, identity/RTD/resolution/annotation/appearance/combined tables, conclusion table, figures
 - `tests/test_factor_exp.py` — 12 plain pytest asserts (identity, rescale shape, roundtrip identity, shift/erode/dilate, band width, tolerant IoU, appearance identities/self-match, bootstrap, recovery guard)
-- `smoke_factors.sh` — toy-data smoke of phases 0–4 + analyze (toy data/checkpoints under `M5_AGAIN/smoke/`)
+- `smoke_factors.sh` — toy-data smoke of phases 0–4 + analyze (toy data/checkpoints under `training/factor_isolation/smoke/`)
 
 ## Wording discipline
 "Recovered by matching X", "sensitive to X", "unexplained residual" only.
