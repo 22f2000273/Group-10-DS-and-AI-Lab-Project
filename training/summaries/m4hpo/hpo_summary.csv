@@ -18,3 +18,5 @@ whu,phase3,adamw,3e-4,1e-4,44,24,0.8899,20128,102.3,/home/bcilab/DSAI/repo/runs/
 inria,phase3,sgd,1e-2,1e-4,43,49,0.7519,65850,329.4,/home/bcilab/DSAI/repo/runs/hpo/phase3_inria_seed43,DONE
 inria,phase3,sgd,1e-2,1e-4,44,47,0.7502,65850,329.5,/home/bcilab/DSAI/repo/runs/hpo/phase3_inria_seed44,DONE
 inria,extra_sgd3e4,sgd,3e-4,1e-4,42,40,0.7112,52680,262.9,/home/bcilab/DSAI/repo/runs/hpo/extra_sgd3e4_inria (stopped before test eval),STOPPED at epoch 40 (team decision)
+mass,extra_sgd3e4,sgd,3e-4,1e-4,42,49,0.5304,3450,17.2,/home/bcilab/DSAI/repo/runs/hpo/extra_sgd3e4_mass,DONE
+whu,extra_sgd3e4,sgd,3e-4,1e-4,42,48,0.8522,29600,147.8,/home/bcilab/DSAI/repo/runs/hpo/extra_sgd3e4_whu,DONE
