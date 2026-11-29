@@ -35,3 +35,5 @@ m4hpo,whu,phase3,adamw,3e-4,1e-4,44,24,0.8899,20128,DONE,runs/hpo/phase3_whu_see
 m4hpo,inria,phase3,sgd,1e-2,1e-4,43,49,0.7519,65850,DONE,runs/hpo/phase3_inria_seed43
 m4hpo,inria,phase3,sgd,1e-2,1e-4,44,47,0.7502,65850,DONE,runs/hpo/phase3_inria_seed44
 m4hpo,inria,extra_sgd3e4,sgd,3e-4,1e-4,42,40,0.7112,52680,STOPPED at epoch 40 (team decision),runs/hpo/extra_sgd3e4_inria
+m4hpo,mass,extra_sgd3e4,sgd,3e-4,1e-4,42,49,0.5304,3450,DONE,runs/hpo/extra_sgd3e4_mass
+m4hpo,whu,extra_sgd3e4,sgd,3e-4,1e-4,42,48,0.8522,29600,DONE,runs/hpo/extra_sgd3e4_whu
