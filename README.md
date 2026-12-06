@@ -159,7 +159,7 @@ In-domain test IoU improved for all three datasets (+1.59 WHU, +2.25 Inria, +2.0
 
 ### M5 — factor isolation (frozen models, test-time only)
 
-Resolution was the factor the score was most sensitive to; matching GSD recovered part of the Inria → Massachusetts drop (up to ~42%), while matching appearance recovered little and the self-match placebo sometimes moved scores in the wrong direction. Combining both factors left a large unexplained residual. These are measurements of sensitivity and recovery under matching, not causal attributions.
+On the selected tuned models, matching GSD recovered 9–14 points of the Inria → Massachusetts drop (21–32%) and was marked "clear" by the bootstrap rule; matching appearance recovered 3–4 points there, but on Massachusetts → Inria it recovered 15–18 points (31–39%). The self-match placebo moved scores in the wrong direction (down to −15 points), so the matching procedure itself is not inflating scores. Combining both factors still left a large unexplained residual (20–32 points). These are measurements of sensitivity and recovery under matching, not causal attributions. The earlier M4-baseline version of this study is preserved in git tag `m5-original-m4`.
 
 Full records: `training/all_transfer_matrix.csv` (all 48 tried models × 3 test sets, IoU and RTD), `training/all_results_tracker.csv` (all M4 + M4-HPO runs), `training/matrices/m4/`, `training/matrices/m4hpo/`, `training/summaries/m4/subset_control_summary.txt`, `training/summaries/optional/` (variant/focal/latency reports), `training/figures/` (combined curves), and `training/factor_isolation/` (M5 tables, figures and phase reports).
 

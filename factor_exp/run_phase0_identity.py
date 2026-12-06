@@ -10,7 +10,7 @@ from factor_exp.config import OUT
 from factor_exp.metrics_ext import iou_from_counts
 from factor_exp.runner import evaluate_condition, write_row
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
 def rtd(matrix):
@@ -59,7 +59,7 @@ def main():
         w.writerow(["train\\test", "whu", "inria", "mass"])
         for name, row in zip(order, rtd(matrix)):
             w.writerow([name] + [f"{v:.4f}" for v in row])
-    lines = ["PHASE 0 — identity control (new runner vs M4 results.json, full test sets)", "",
+    lines = ["PHASE 0 — identity control (new runner vs each selected M4-HPO model's results.json, full test sets)", "",
              "Tolerance: |runner_iou - results.json_iou| <= 1e-6."]
     for rec in models:
         lines.append(f"  model={rec['train_set']} seed={rec['seed']}: checked 3 test sets")

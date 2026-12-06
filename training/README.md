@@ -58,9 +58,11 @@ training/
 │   ├── m4hpo/       ← optimised_matrix.md + comparison.md (+ IoU/RTD CSVs)
 │   └── optional/    ← resnet_variant_matrix.*, focal_loss_matrix.*
 │
-└── factor_isolation/   ← M5 study (unchanged internals): phase reports,
+└── factor_isolation/   ← M5 study on the selected tuned models: phase reports,
                           tables/, figures/, per_tile/ npz, subsets/,
-                          pred_cache/ (server-only), smoke/ (toy verification)
+                          pred_cache/ (server-only), smoke/ (toy verification);
+                          its README explains every phase in plain words;
+                          old M4-baseline results: git tag m5-original-m4
 ```
 
 ## How to read it

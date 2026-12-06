@@ -9,22 +9,22 @@ resolution sweeps
   sweep whu->inria done
   sweep whu->mass done
 matched-GSD headline
-inria s42->whu [equal_GSD_control] GSD 0.3->0.3: cross 0.6968 after 0.6968 delta +0.00 pp fraction 0.0; in 0.7169
-inria s42->mass [matched_gsd] GSD 1.0->0.3: cross 0.3052 after 0.3835 delta +0.08 pp fraction 0.1902; in 0.7169
-inria s43->whu [equal_GSD_control] GSD 0.3->0.3: cross 0.6971 after 0.6971 delta +0.00 pp fraction n/a (drop too small); in 0.7168
-inria s43->mass [matched_gsd] GSD 1.0->0.3: cross 0.3294 after 0.4939 delta +0.16 pp fraction 0.4247; in 0.7168
-inria s44->whu [equal_GSD_control] GSD 0.3->0.3: cross 0.6650 after 0.6650 delta +0.00 pp fraction 0.0; in 0.7169
-inria s44->mass [matched_gsd] GSD 1.0->0.3: cross 0.3499 after 0.4678 delta +0.12 pp fraction 0.3212; in 0.7169
-mass s42->whu [matched_gsd] GSD 0.3->1.0: cross 0.5687 after 0.5326 delta +0.00 pp fraction n/a (drop too small); in 0.6665
-mass s42->inria [matched_gsd] GSD 0.3->1.0: cross 0.1995 after 0.1183 delta +0.00 pp fraction n/a (drop too small); in 0.6665
-mass s43->whu [matched_gsd] GSD 0.3->1.0: cross 0.5943 after 0.5454 delta +0.00 pp fraction n/a (drop too small); in 0.6640
-mass s43->inria [matched_gsd] GSD 0.3->1.0: cross 0.2090 after 0.1396 delta +0.00 pp fraction n/a (drop too small); in 0.6640
-mass s44->whu [matched_gsd] GSD 0.3->1.0: cross 0.5728 after 0.5250 delta +0.00 pp fraction n/a (drop too small); in 0.6498
-mass s44->inria [matched_gsd] GSD 0.3->1.0: cross 0.2053 after 0.1251 delta +0.00 pp fraction n/a (drop too small); in 0.6498
-whu s42->inria [equal_GSD_control] GSD 0.3->0.3: cross 0.3677 after 0.3677 delta +0.00 pp fraction 0.0; in 0.8624
-whu s42->mass [matched_gsd] GSD 1.0->0.3: cross 0.3959 after 0.3013 delta +0.00 pp fraction n/a (drop too small); in 0.8624
-whu s43->inria [equal_GSD_control] GSD 0.3->0.3: cross 0.4033 after 0.4033 delta +0.00 pp fraction 0.0; in 0.8681
-whu s43->mass [matched_gsd] GSD 1.0->0.3: cross 0.3847 after 0.2532 delta +0.00 pp fraction n/a (drop too small); in 0.8681
-whu s44->inria [equal_GSD_control] GSD 0.3->0.3: cross 0.2757 after 0.2757 delta +0.00 pp fraction 0.0; in 0.8453
-whu s44->mass [matched_gsd] GSD 1.0->0.3: cross 0.3560 after 0.2963 delta +0.00 pp fraction n/a (drop too small); in 0.8453
+inria s42->whu [equal_GSD_control] GSD 0.3->0.3: cross 0.7313 after 0.7313 delta +0.00 pp fraction n/a (drop too small); in 0.7394
+inria s42->mass [matched_gsd] GSD 1.0->0.3: cross 0.3083 after 0.4467 delta +13.84 pp fraction 0.321; in 0.7394
+inria s43->whu [equal_GSD_control] GSD 0.3->0.3: cross 0.7277 after 0.7277 delta +0.00 pp fraction n/a (drop too small); in 0.7384
+inria s43->mass [matched_gsd] GSD 1.0->0.3: cross 0.2858 after 0.3799 delta +9.41 pp fraction 0.2079; in 0.7384
+inria s44->whu [equal_GSD_control] GSD 0.3->0.3: cross 0.7334 after 0.7334 delta +0.00 pp fraction n/a (drop too small); in 0.7378
+inria s44->mass [matched_gsd] GSD 1.0->0.3: cross 0.2897 after 0.4096 delta +12.00 pp fraction 0.2677; in 0.7378
+mass s42->whu [matched_gsd] GSD 0.3->1.0: cross 0.5670 after 0.5077 delta +0.00 pp fraction n/a (drop too small); in 0.6866
+mass s42->inria [matched_gsd] GSD 0.3->1.0: cross 0.1952 after 0.1131 delta +0.00 pp fraction n/a (drop too small); in 0.6866
+mass s43->whu [matched_gsd] GSD 0.3->1.0: cross 0.5397 after 0.5024 delta +0.00 pp fraction n/a (drop too small); in 0.6864
+mass s43->inria [matched_gsd] GSD 0.3->1.0: cross 0.2146 after 0.1487 delta +0.00 pp fraction n/a (drop too small); in 0.6864
+mass s44->whu [matched_gsd] GSD 0.3->1.0: cross 0.5378 after 0.5346 delta +0.00 pp fraction n/a (drop too small); in 0.6795
+mass s44->inria [matched_gsd] GSD 0.3->1.0: cross 0.3096 after 0.1979 delta +0.00 pp fraction n/a (drop too small); in 0.6795
+whu s42->inria [equal_GSD_control] GSD 0.3->0.3: cross 0.4022 after 0.4022 delta +0.00 pp fraction 0.0; in 0.8783
+whu s42->mass [matched_gsd] GSD 1.0->0.3: cross 0.3698 after 0.2579 delta +0.00 pp fraction n/a (drop too small); in 0.8783
+whu s43->inria [equal_GSD_control] GSD 0.3->0.3: cross 0.3737 after 0.3737 delta +0.00 pp fraction 0.0; in 0.8786
+whu s43->mass [matched_gsd] GSD 1.0->0.3: cross 0.3752 after 0.2016 delta +0.00 pp fraction n/a (drop too small); in 0.8786
+whu s44->inria [equal_GSD_control] GSD 0.3->0.3: cross 0.3677 after 0.3677 delta +0.00 pp fraction 0.0; in 0.8620
+whu s44->mass [matched_gsd] GSD 1.0->0.3: cross 0.3750 after 0.2442 delta +0.00 pp fraction n/a (drop too small); in 0.8620
 findings: /home/bcilab/DSAI/repo/training/factor_isolation/phase1_resolution.txt

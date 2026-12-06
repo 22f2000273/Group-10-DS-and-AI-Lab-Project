@@ -1,15 +1,15 @@
 STEP 0 — registry and cluster counts
 
-Discovered final baseline models:
-  inria seed 42: /home/bcilab/DSAI/repo/runs/baseline/unet_inria_seed42/best.pt
-  inria seed 43: /home/bcilab/DSAI/repo/runs/seeds/unet_inria_seed43/best.pt
-  inria seed 44: /home/bcilab/DSAI/repo/runs/seeds/unet_inria_seed44/best.pt
-  mass seed 42: /home/bcilab/DSAI/repo/runs/baseline/unet_mass_seed42/best.pt
-  mass seed 43: /home/bcilab/DSAI/repo/runs/seeds/unet_mass_seed43/best.pt
-  mass seed 44: /home/bcilab/DSAI/repo/runs/seeds/unet_mass_seed44/best.pt
-  whu seed 42: /home/bcilab/DSAI/repo/runs/baseline/unet_whu_seed42/best.pt
-  whu seed 43: /home/bcilab/DSAI/repo/runs/seeds/unet_whu_seed43/best.pt
-  whu seed 44: /home/bcilab/DSAI/repo/runs/seeds/unet_whu_seed44/best.pt
+Selected M4-HPO reference models:
+  inria seed 42: /home/bcilab/DSAI/repo/runs/hpo/phase2_inria_sgd/best.pt
+  inria seed 43: /home/bcilab/DSAI/repo/runs/hpo/phase3_inria_seed43/best.pt
+  inria seed 44: /home/bcilab/DSAI/repo/runs/hpo/phase3_inria_seed44/best.pt
+  mass seed 42: /home/bcilab/DSAI/repo/runs/hpo/phase1_mass_lr3e4/best.pt
+  mass seed 43: /home/bcilab/DSAI/repo/runs/hpo/phase3_mass_seed43/best.pt
+  mass seed 44: /home/bcilab/DSAI/repo/runs/hpo/phase3_mass_seed44/best.pt
+  whu seed 42: /home/bcilab/DSAI/repo/runs/hpo/phase1_whu_lr3e4/best.pt
+  whu seed 43: /home/bcilab/DSAI/repo/runs/hpo/phase3_whu_seed43/best.pt
+  whu seed 44: /home/bcilab/DSAI/repo/runs/hpo/phase3_whu_seed44/best.pt
 
 Cluster counts (test):
   whu: tiles=2416 (expected 2416), clusters=2416 (expected 2416) -> OK

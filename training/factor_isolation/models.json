@@ -2,64 +2,64 @@
   {
     "train_set": "inria",
     "seed": 42,
-    "checkpoint": "/home/bcilab/DSAI/repo/runs/baseline/unet_inria_seed42/best.pt",
-    "config": "/home/bcilab/DSAI/repo/runs/baseline/unet_inria_seed42/config.json",
-    "results": "/home/bcilab/DSAI/repo/runs/baseline/unet_inria_seed42/results.json"
+    "checkpoint": "/home/bcilab/DSAI/repo/runs/hpo/phase2_inria_sgd/best.pt",
+    "config": "/home/bcilab/DSAI/repo/runs/hpo/phase2_inria_sgd/config.json",
+    "results": "/home/bcilab/DSAI/repo/runs/hpo/phase2_inria_sgd/results.json"
   },
   {
     "train_set": "inria",
     "seed": 43,
-    "checkpoint": "/home/bcilab/DSAI/repo/runs/seeds/unet_inria_seed43/best.pt",
-    "config": "/home/bcilab/DSAI/repo/runs/seeds/unet_inria_seed43/config.json",
-    "results": "/home/bcilab/DSAI/repo/runs/seeds/unet_inria_seed43/results.json"
+    "checkpoint": "/home/bcilab/DSAI/repo/runs/hpo/phase3_inria_seed43/best.pt",
+    "config": "/home/bcilab/DSAI/repo/runs/hpo/phase3_inria_seed43/config.json",
+    "results": "/home/bcilab/DSAI/repo/runs/hpo/phase3_inria_seed43/results.json"
   },
   {
     "train_set": "inria",
     "seed": 44,
-    "checkpoint": "/home/bcilab/DSAI/repo/runs/seeds/unet_inria_seed44/best.pt",
-    "config": "/home/bcilab/DSAI/repo/runs/seeds/unet_inria_seed44/config.json",
-    "results": "/home/bcilab/DSAI/repo/runs/seeds/unet_inria_seed44/results.json"
+    "checkpoint": "/home/bcilab/DSAI/repo/runs/hpo/phase3_inria_seed44/best.pt",
+    "config": "/home/bcilab/DSAI/repo/runs/hpo/phase3_inria_seed44/config.json",
+    "results": "/home/bcilab/DSAI/repo/runs/hpo/phase3_inria_seed44/results.json"
   },
   {
     "train_set": "mass",
     "seed": 42,
-    "checkpoint": "/home/bcilab/DSAI/repo/runs/baseline/unet_mass_seed42/best.pt",
-    "config": "/home/bcilab/DSAI/repo/runs/baseline/unet_mass_seed42/config.json",
-    "results": "/home/bcilab/DSAI/repo/runs/baseline/unet_mass_seed42/results.json"
+    "checkpoint": "/home/bcilab/DSAI/repo/runs/hpo/phase1_mass_lr3e4/best.pt",
+    "config": "/home/bcilab/DSAI/repo/runs/hpo/phase1_mass_lr3e4/config.json",
+    "results": "/home/bcilab/DSAI/repo/runs/hpo/phase1_mass_lr3e4/results.json"
   },
   {
     "train_set": "mass",
     "seed": 43,
-    "checkpoint": "/home/bcilab/DSAI/repo/runs/seeds/unet_mass_seed43/best.pt",
-    "config": "/home/bcilab/DSAI/repo/runs/seeds/unet_mass_seed43/config.json",
-    "results": "/home/bcilab/DSAI/repo/runs/seeds/unet_mass_seed43/results.json"
+    "checkpoint": "/home/bcilab/DSAI/repo/runs/hpo/phase3_mass_seed43/best.pt",
+    "config": "/home/bcilab/DSAI/repo/runs/hpo/phase3_mass_seed43/config.json",
+    "results": "/home/bcilab/DSAI/repo/runs/hpo/phase3_mass_seed43/results.json"
   },
   {
     "train_set": "mass",
     "seed": 44,
-    "checkpoint": "/home/bcilab/DSAI/repo/runs/seeds/unet_mass_seed44/best.pt",
-    "config": "/home/bcilab/DSAI/repo/runs/seeds/unet_mass_seed44/config.json",
-    "results": "/home/bcilab/DSAI/repo/runs/seeds/unet_mass_seed44/results.json"
+    "checkpoint": "/home/bcilab/DSAI/repo/runs/hpo/phase3_mass_seed44/best.pt",
+    "config": "/home/bcilab/DSAI/repo/runs/hpo/phase3_mass_seed44/config.json",
+    "results": "/home/bcilab/DSAI/repo/runs/hpo/phase3_mass_seed44/results.json"
   },
   {
     "train_set": "whu",
     "seed": 42,
-    "checkpoint": "/home/bcilab/DSAI/repo/runs/baseline/unet_whu_seed42/best.pt",
-    "config": "/home/bcilab/DSAI/repo/runs/baseline/unet_whu_seed42/config.json",
-    "results": "/home/bcilab/DSAI/repo/runs/baseline/unet_whu_seed42/results.json"
+    "checkpoint": "/home/bcilab/DSAI/repo/runs/hpo/phase1_whu_lr3e4/best.pt",
+    "config": "/home/bcilab/DSAI/repo/runs/hpo/phase1_whu_lr3e4/config.json",
+    "results": "/home/bcilab/DSAI/repo/runs/hpo/phase1_whu_lr3e4/results.json"
   },
   {
     "train_set": "whu",
     "seed": 43,
-    "checkpoint": "/home/bcilab/DSAI/repo/runs/seeds/unet_whu_seed43/best.pt",
-    "config": "/home/bcilab/DSAI/repo/runs/seeds/unet_whu_seed43/config.json",
-    "results": "/home/bcilab/DSAI/repo/runs/seeds/unet_whu_seed43/results.json"
+    "checkpoint": "/home/bcilab/DSAI/repo/runs/hpo/phase3_whu_seed43/best.pt",
+    "config": "/home/bcilab/DSAI/repo/runs/hpo/phase3_whu_seed43/config.json",
+    "results": "/home/bcilab/DSAI/repo/runs/hpo/phase3_whu_seed43/results.json"
   },
   {
     "train_set": "whu",
     "seed": 44,
-    "checkpoint": "/home/bcilab/DSAI/repo/runs/seeds/unet_whu_seed44/best.pt",
-    "config": "/home/bcilab/DSAI/repo/runs/seeds/unet_whu_seed44/config.json",
-    "results": "/home/bcilab/DSAI/repo/runs/seeds/unet_whu_seed44/results.json"
+    "checkpoint": "/home/bcilab/DSAI/repo/runs/hpo/phase3_whu_seed44/best.pt",
+    "config": "/home/bcilab/DSAI/repo/runs/hpo/phase3_whu_seed44/config.json",
+    "results": "/home/bcilab/DSAI/repo/runs/hpo/phase3_whu_seed44/results.json"
   }
 ]

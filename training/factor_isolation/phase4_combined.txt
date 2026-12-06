@@ -5,21 +5,21 @@ interaction = delta_both - delta_res - delta_app; remaining drop = IoU_in - IoU_
 Unexplained residual = geography, sensor, labels and everything else; not attributable.
 Sensitivity to an intervention, not proof of cause.
 
-inria s42->whu: native 0.6968 res 0.6968 app 0.7034 both 0.7034 | delta_res +0.00 pp, delta_app +0.66 pp, delta_both +0.66 pp, interaction +0.00 pp, unexplained residual +1.34 pp
-inria s42->mass: native 0.3052 res 0.3835 app 0.3270 both 0.4013 | delta_res +7.83 pp, delta_app +2.17 pp, delta_both +9.60 pp, interaction -0.40 pp, unexplained residual +31.56 pp
-inria s43->whu: native 0.6971 res 0.6971 app 0.6974 both 0.6974 | delta_res +0.00 pp, delta_app +0.03 pp, delta_both +0.03 pp, interaction -0.00 pp, unexplained residual +1.94 pp
-inria s43->mass: native 0.3294 res 0.4939 app 0.3599 both 0.5023 | delta_res +16.45 pp, delta_app +3.05 pp, delta_both +17.30 pp, interaction -2.21 pp, unexplained residual +21.44 pp
-inria s44->whu: native 0.6650 res 0.6650 app 0.6759 both 0.6759 | delta_res +0.00 pp, delta_app +1.08 pp, delta_both +1.08 pp, interaction +0.00 pp, unexplained residual +4.11 pp
-inria s44->mass: native 0.3499 res 0.4678 app 0.3866 both 0.4915 | delta_res +11.79 pp, delta_app +3.67 pp, delta_both +14.15 pp, interaction -1.30 pp, unexplained residual +22.55 pp
-mass s42->whu: native 0.5687 res 0.5326 app 0.4848 both 0.4958 | delta_res -3.62 pp, delta_app -8.39 pp, delta_both -7.29 pp, interaction +4.72 pp, unexplained residual +17.07 pp
-mass s42->inria: native 0.1995 res 0.1183 app 0.3695 both 0.4547 | delta_res -8.12 pp, delta_app +17.00 pp, delta_both +25.52 pp, interaction +16.63 pp, unexplained residual +21.19 pp
-mass s43->whu: native 0.5943 res 0.5454 app 0.4692 both 0.4957 | delta_res -4.89 pp, delta_app -12.51 pp, delta_both -9.86 pp, interaction +7.54 pp, unexplained residual +16.84 pp
-mass s43->inria: native 0.2090 res 0.1396 app 0.3831 both 0.4553 | delta_res -6.95 pp, delta_app +17.40 pp, delta_both +24.62 pp, interaction +14.17 pp, unexplained residual +20.88 pp
-mass s44->whu: native 0.5728 res 0.5250 app 0.4333 both 0.4697 | delta_res -4.78 pp, delta_app -13.95 pp, delta_both -10.30 pp, interaction +8.43 pp, unexplained residual +18.01 pp
-mass s44->inria: native 0.2053 res 0.1251 app 0.3365 both 0.4132 | delta_res -8.01 pp, delta_app +13.12 pp, delta_both +20.79 pp, interaction +15.68 pp, unexplained residual +23.67 pp
-whu s42->inria: native 0.3677 res 0.3677 app 0.4472 both 0.4472 | delta_res +0.00 pp, delta_app +7.94 pp, delta_both +7.94 pp, interaction +0.00 pp, unexplained residual +41.52 pp
-whu s42->mass: native 0.3959 res 0.3013 app 0.3278 both 0.3334 | delta_res -9.46 pp, delta_app -6.81 pp, delta_both -6.25 pp, interaction +10.02 pp, unexplained residual +52.90 pp
-whu s43->inria: native 0.4033 res 0.4033 app 0.4791 both 0.4791 | delta_res +0.00 pp, delta_app +7.58 pp, delta_both +7.58 pp, interaction +0.00 pp, unexplained residual +38.90 pp
-whu s43->mass: native 0.3847 res 0.2532 app 0.3441 both 0.3085 | delta_res -13.15 pp, delta_app -4.06 pp, delta_both -7.62 pp, interaction +9.59 pp, unexplained residual +55.95 pp
-whu s44->inria: native 0.2757 res 0.2757 app 0.3861 both 0.3861 | delta_res +0.00 pp, delta_app +11.04 pp, delta_both +11.04 pp, interaction +0.00 pp, unexplained residual +45.92 pp
-whu s44->mass: native 0.3560 res 0.2963 app 0.2748 both 0.2994 | delta_res -5.97 pp, delta_app -8.11 pp, delta_both -5.65 pp, interaction +8.43 pp, unexplained residual +54.59 pp
+inria s42->whu: native 0.7313 res 0.7313 app 0.7458 both 0.7458 | delta_res +0.00 pp, delta_app +1.45 pp, delta_both +1.45 pp, interaction +0.00 pp, unexplained residual -0.64 pp
+inria s42->mass: native 0.3083 res 0.4467 app 0.3209 both 0.4679 | delta_res +13.84 pp, delta_app +1.26 pp, delta_both +15.96 pp, interaction +0.86 pp, unexplained residual +27.15 pp
+inria s43->whu: native 0.7277 res 0.7277 app 0.7459 both 0.7459 | delta_res +0.00 pp, delta_app +1.82 pp, delta_both +1.82 pp, interaction -0.00 pp, unexplained residual -0.75 pp
+inria s43->mass: native 0.2858 res 0.3799 app 0.3188 both 0.4167 | delta_res +9.41 pp, delta_app +3.30 pp, delta_both +13.09 pp, interaction +0.38 pp, unexplained residual +32.16 pp
+inria s44->whu: native 0.7334 res 0.7334 app 0.7477 both 0.7477 | delta_res +0.00 pp, delta_app +1.44 pp, delta_both +1.44 pp, interaction +0.00 pp, unexplained residual -0.99 pp
+inria s44->mass: native 0.2897 res 0.4096 app 0.3236 both 0.4268 | delta_res +12.00 pp, delta_app +3.40 pp, delta_both +13.71 pp, interaction -1.68 pp, unexplained residual +31.10 pp
+mass s42->whu: native 0.5670 res 0.5077 app 0.4154 both 0.5202 | delta_res -5.93 pp, delta_app -15.15 pp, delta_both -4.68 pp, interaction +16.40 pp, unexplained residual +16.64 pp
+mass s42->inria: native 0.1952 res 0.1131 app 0.3475 both 0.4569 | delta_res -8.21 pp, delta_app +15.23 pp, delta_both +26.17 pp, interaction +19.16 pp, unexplained residual +22.97 pp
+mass s43->whu: native 0.5397 res 0.5024 app 0.3893 both 0.4884 | delta_res -3.73 pp, delta_app -15.04 pp, delta_both -5.13 pp, interaction +13.63 pp, unexplained residual +19.80 pp
+mass s43->inria: native 0.2146 res 0.1487 app 0.3976 both 0.4668 | delta_res -6.59 pp, delta_app +18.30 pp, delta_both +25.23 pp, interaction +13.52 pp, unexplained residual +21.96 pp
+mass s44->whu: native 0.5378 res 0.5346 app 0.3392 both 0.4570 | delta_res -0.32 pp, delta_app -19.87 pp, delta_both -8.08 pp, interaction +12.10 pp, unexplained residual +22.25 pp
+mass s44->inria: native 0.3096 res 0.1979 app 0.3523 both 0.4539 | delta_res -11.16 pp, delta_app +4.28 pp, delta_both +14.43 pp, interaction +21.32 pp, unexplained residual +22.56 pp
+whu s42->inria: native 0.4022 res 0.4022 app 0.4791 both 0.4791 | delta_res +0.00 pp, delta_app +7.69 pp, delta_both +7.69 pp, interaction +0.00 pp, unexplained residual +39.92 pp
+whu s42->mass: native 0.3698 res 0.2579 app 0.3254 both 0.2670 | delta_res -11.19 pp, delta_app -4.44 pp, delta_both -10.28 pp, interaction +5.35 pp, unexplained residual +61.13 pp
+whu s43->inria: native 0.3737 res 0.3737 app 0.4916 both 0.4916 | delta_res +0.00 pp, delta_app +11.79 pp, delta_both +11.79 pp, interaction -0.00 pp, unexplained residual +38.70 pp
+whu s43->mass: native 0.3752 res 0.2016 app 0.3255 both 0.1888 | delta_res -17.36 pp, delta_app -4.97 pp, delta_both -18.64 pp, interaction +3.69 pp, unexplained residual +68.98 pp
+whu s44->inria: native 0.3677 res 0.3677 app 0.4554 both 0.4554 | delta_res +0.00 pp, delta_app +8.77 pp, delta_both +8.77 pp, interaction +0.00 pp, unexplained residual +40.65 pp
+whu s44->mass: native 0.3750 res 0.2442 app 0.3580 both 0.2821 | delta_res -13.08 pp, delta_app -1.70 pp, delta_both -9.29 pp, interaction +5.49 pp, unexplained residual +57.99 pp

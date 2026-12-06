@@ -8,7 +8,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO))
 
 META = Path("/home/bcilab/DSAI/prepared_dataset/metadata.csv")
@@ -31,33 +31,27 @@ def cluster_map():
 
 
 def discover():
+    """Selected M4-HPO models (one per dataset x seed 42/43/44)."""
+    wanted = {
+        ("whu", 42): "hpo/phase1_whu_lr3e4",
+        ("whu", 43): "hpo/phase3_whu_seed43",
+        ("whu", 44): "hpo/phase3_whu_seed44",
+        ("inria", 42): "hpo/phase2_inria_sgd",
+        ("inria", 43): "hpo/phase3_inria_seed43",
+        ("inria", 44): "hpo/phase3_inria_seed44",
+        ("mass", 42): "hpo/phase1_mass_lr3e4",
+        ("mass", 43): "hpo/phase3_mass_seed43",
+        ("mass", 44): "hpo/phase3_mass_seed44",
+    }
     models = []
-    for d in sorted((REPO / "runs").glob("*")):
-        if not d.is_dir() or d.name.startswith(("optional", "subset", "equal_budget")):
-            continue
-        for run in sorted(d.glob("*")):
-            if not run.is_dir() or not (run / "results.json").exists() \
-               or not (run / "config.json").exists() or not (run / "best.pt").exists():
-                continue
-            cfg = json.loads((run / "config.json").read_text())
-            if cfg.get("arch") != "unet" or cfg.get("pretrained") or cfg.get("dry_run") \
-               or cfg.get("subset_size") or cfg.get("max_steps") or cfg.get("loss", "bce_dice") != "bce_dice":
-                continue
-            if cfg.get("crop") is not None or cfg.get("subset_seed") is not None:
-                continue
-            name = run.name
-            if not (name.startswith("unet_") and "_seed" in name):
-                continue
-            train_set = cfg.get("train_set") or name.split("_")[1]
-            if train_set not in DATASETS:
-                continue
-            models.append({"train_set": train_set, "seed": int(cfg.get("seed", 42)),
-                           "checkpoint": str(run / "best.pt"), "config": str(run / "config.json"),
-                           "results": str(run / "results.json")})
-    by_pair = defaultdict(list)
-    for m in models:
-        by_pair[(m["train_set"], m["seed"])].append(m)
-    return [v[0] for _, v in sorted(by_pair.items())]
+    for (ds, seed), rel in sorted(wanted.items()):
+        run = REPO / "runs" / rel
+        for f in ("results.json", "config.json", "best.pt"):
+            if not (run / f).exists():
+                raise SystemExit(f"selected model missing {f}: {run}")
+        models.append({"train_set": ds, "seed": seed, "checkpoint": str(run / "best.pt"),
+                       "config": str(run / "config.json"), "results": str(run / "results.json")})
+    return models
 
 
 def main():
@@ -77,7 +71,7 @@ def main():
             clusters[ds] = len(ids)
     (OUT / "models.json").write_text(json.dumps(models, indent=2) + "\n")
 
-    lines = ["STEP 0 — registry and cluster counts", "", "Discovered final baseline models:"]
+    lines = ["STEP 0 — registry and cluster counts", "", "Selected M4-HPO reference models:"]
     for m in models:
         lines.append(f"  {m['train_set']} seed {m['seed']}: {m['checkpoint']}")
     lines += ["", "Cluster counts (test):"]
