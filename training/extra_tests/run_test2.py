@@ -1,189 +1,224 @@
 #!/usr/bin/env python3
-"""TEST 2 — size-bin recall + minimum-area sweep with bootstrap CIs."""
+"""TEST 2 — size-bin recall + minimum-area sweep with bootstrap CIs (no training).
+
+Reads the probability cache written by run_threshold.py (Test 1). For every
+(model, test) pair it emits:
+  * one native baseline row (IoU / precision / recall @ 0.5),
+  * one row per GT-component size bin (<50, 50-150, 150-500, >500 m2),
+  * one row per minimum-area sweep (drop GT & pred components < 15/30/50 m2),
+    with a paired cluster-bootstrap 95% CI on the IoU delta vs the baseline.
+"""
 from __future__ import annotations
 
+import csv
 import sys
-import json
-import numpy as np
-import torch
-from scipy.ndimage import label as scipy_label
-from torch.utils.data import DataLoader
+from collections import defaultdict
 from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from scipy.ndimage import label as scipy_label
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT.parent), str(ROOT)]
 
-from factor_exp.config import DATA, FOLDER  # noqa: E402
-from factor_exp.metrics_ext import iou_from_counts, paired_delta_ci, cluster_bootstrap  # noqa: E402
-from factor_exp.common import load_model, load_models  # noqa: E402
-from factor_exp.runner import cluster_map  # noqa: E402
-from src.data.dataset import TileDataset  # noqa: E402
+from factor_exp.metrics_ext import iou_from_counts, paired_delta_ci  # noqa: E402
 
 OUT = ROOT / "training" / "extra_tests"
 CACHE = OUT / "prob_cache"
 FIGS = OUT / "figures" / "size_bins"
 RESULTS = OUT / "size_bin_results.csv"
-TILE_COUNTS = OUT / "per_tile" / "size_bins"
-for d in (FIGS, TILE_COUNTS):
-    d.mkdir(parents=True, exist_ok=True)
+FIGS.mkdir(parents=True, exist_ok=True)
 
-# ---- constants ----
-BIN_LIMITS = {"<50": (0, 50), "50-150": (50, 150), "150-500": (150, 500), ">500": (500, np.inf)}
-AREA_SWEEPS = [15, 30, 50]  # m²
-GSD = {"whu": 0.3, "inria": 0.3, "mass": 1.0}
+STRUCT = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dtype=bool)
 BIN_LABELS = ["<50", "50-150", "150-500", ">500"]
+BIN_EDGES = [(0, 50), (50, 150), (150, 500), (500, np.inf)]
+AREA_SWEEPS = [15, 30, 50]  # m²
+GSD = {"whu": 0.3, "inria": 0.3, "mass": 1.0}  # metres / pixel
 
 
-def pixel_area(gt_mask, gsd):
-    """Return area (in m²) of each labeled component in gt_mask."""
-    struct = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dtype=bool)
-    labs, n = scipy_label(gt_mask.astype(np.uint8), structure=struct)
-    if n == 0:
-        return np.array([])
-    sizes = np.bincount(labs.ravel())[1:] * (gsd ** 2)
-    return sizes
+def bin_of(area):
+    for lbl, (lo, hi) in zip(BIN_LABELS, BIN_EDGES):
+        if lo <= area < hi:
+            return lbl
+    return BIN_LABELS[-1]
 
 
-def found_per_gt(gt_mask, pred_mask, gsd):
-    """For each GT component, return True if any pred component has IoU > 0.5."""
-    struct = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dtype=bool)
-    gt_lab, n_gt = scipy_label(gt_mask.astype(np.uint8), structure=struct)
-    pred_lab, n_pred = scipy_label(pred_mask.astype(np.uint8), structure=struct)
-    if n_gt == 0 or n_pred == 0:
-        return np.array([]), n_gt, n_pred
+def label_components(mask):
+    return scipy_label(mask, structure=STRUCT)
 
-    gt_area = np.bincount(gt_lab.ravel())[1:] * (gsd ** 2)
-    pred_area = np.bincount(pred_lab.ravel())[1:] * (gsd ** 2)
 
-    # overlap matrix
-    indices = (gt_lab.ravel() * (n_pred + 1) + pred_lab.ravel())
-    # offset gt_lab by +1 so background 0 maps to 1..n_gt+1 offset
-    # simpler: compute via bincount with offset
-    # We'll just loop (components usually < 200)
-    overlap = np.zeros((n_gt, n_pred), dtype=np.int64)
-    for gi in range(1, n_gt + 1):
-        for pj in range(1, n_pred + 1):
-            mask = (gt_lab == gi) & (pred_lab == pj)
-            overlap[gi - 1, pj - 1] = int(mask.sum())
+def found_mask(gt_lab, n_gt, pred_lab, n_pred, gt_px, pred_px):
+    """For each GT component: True if some pred component overlaps it with IoU > 0.5.
 
+    Vectorised via a label co-occurrence histogram (no per-component image scans).
+    Returns an all-False array of length n_gt when either side is empty — never
+    indexes an empty array.
+    """
     found = np.zeros(n_gt, dtype=bool)
-    for ci in range(n_gt):
-        gi = ci + 1
-        best_iou = 0.0
-        for pi in range(n_pred):
-            pi_lab = pi + 1
-            o = overlap[ci, pi]
-            iou = o / (gt_area[ci] + pred_area[pi] - o) if (gt_area[ci] + pred_area[pi] - o) > 0 else 0.0
-            if iou > best_iou:
-                best_iou = iou
-        if best_iou > 0.5:
-            found[ci] = True
-    return found, n_gt, n_pred
+    if n_gt == 0 or n_pred == 0:
+        return found
+    comb = gt_lab.ravel().astype(np.int64) * (n_pred + 1) + pred_lab.ravel().astype(np.int64)
+    ov = np.bincount(comb, minlength=(n_gt + 1) * (n_pred + 1)).reshape(n_gt + 1, n_pred + 1)[1:, 1:]
+    ga = gt_px[1:][:, None]
+    pa = pred_px[1:][None, :]
+    union = ga + pa - ov
+    iou = np.divide(ov, union, out=np.zeros_like(ov, dtype=np.float64), where=union > 0)
+    return np.any(iou > 0.5, axis=1)
+
+
+def kept_binary(lab, n, px, min_area_m2, gsd):
+    """Binary mask keeping only connected components whose area >= min_area_m2."""
+    if n == 0:
+        return np.zeros(lab.shape, dtype=bool)
+    keep = np.concatenate([[False], (px[1:] * (gsd ** 2)) >= min_area_m2])
+    return keep[lab]
+
+
+def process_pair(rec, te, z):
+    tr, seed = rec["train_set"], rec["seed"]
+    P, M = z["probs"], z["masks"]
+    clusters = np.asarray(z["clusters"])
+    gsd = GSD[te]
+    N = P.shape[0]
+
+    base_tp = np.zeros(N, np.int64); base_fp = np.zeros(N, np.int64); base_fn = np.zeros(N, np.int64)
+    sweep_tp = {x: np.zeros(N, np.int64) for x in AREA_SWEEPS}
+    sweep_fp = {x: np.zeros(N, np.int64) for x in AREA_SWEEPS}
+    sweep_fn = {x: np.zeros(N, np.int64) for x in AREA_SWEEPS}
+    bin_total = defaultdict(int)
+    bin_found = defaultdict(int)
+
+    for i in range(N):
+        gt = M[i, 0] > 0
+        pr = P[i, 0] > 0.5
+        tp = int((pr & gt).sum()); fp = int((pr & ~gt).sum()); fn = int((~pr & gt).sum())
+        base_tp[i], base_fp[i], base_fn[i] = tp, fp, fn
+
+        gt_lab, n_gt = label_components(gt)
+        pred_lab, n_pred = label_components(pr)
+        gt_px = np.bincount(gt_lab.ravel(), minlength=n_gt + 1)
+        pred_px = np.bincount(pred_lab.ravel(), minlength=n_pred + 1)
+
+        if n_gt > 0:
+            gt_area = gt_px[1:] * (gsd ** 2)
+            found = found_mask(gt_lab, n_gt, pred_lab, n_pred, gt_px, pred_px)
+            for ci in range(n_gt):
+                lbl = bin_of(float(gt_area[ci]))
+                bin_total[lbl] += 1
+                if found[ci]:
+                    bin_found[lbl] += 1
+
+        for x in AREA_SWEEPS:
+            gs = kept_binary(gt_lab, n_gt, gt_px, x, gsd)
+            ps = kept_binary(pred_lab, n_pred, pred_px, x, gsd)
+            t = int((ps & gs).sum()); f = int((ps & ~gs).sum()); n = int((~ps & gs).sum())
+            sweep_tp[x][i], sweep_fp[x][i], sweep_fn[x][i] = t, f, n
+
+    tp, fp, fn = int(base_tp.sum()), int(base_fp.sum()), int(base_fn.sum())
+    base_iou = iou_from_counts(tp, fp, fn)
+    base_prec = tp / (tp + fp) if (tp + fp) else float("nan")
+    base_rec = tp / (tp + fn) if (tp + fn) else float("nan")
+
+    rows = [dict(train=tr, seed=seed, test=te, row_type="baseline", bin_label="", min_area_m2="",
+                 n_tiles=N, found="", total="", recall=f"{base_rec:.6f}", precision=f"{base_prec:.6f}",
+                 iou=f"{base_iou:.6f}", iou_delta_pp="", delta_ci_95pp="")]
+
+    for lbl in BIN_LABELS:
+        tot = bin_total.get(lbl, 0); fnd = bin_found.get(lbl, 0)
+        rec_ = fnd / tot if tot > 0 else float("nan")
+        rows.append(dict(train=tr, seed=seed, test=te, row_type="size_bin", bin_label=lbl,
+                         min_area_m2="", n_tiles=N, found=fnd, total=tot, recall=f"{rec_:.6f}",
+                         precision="", iou="", iou_delta_pp="", delta_ci_95pp=""))
+
+    for x in AREA_SWEEPS:
+        t, f, n = int(sweep_tp[x].sum()), int(sweep_fp[x].sum()), int(sweep_fn[x].sum())
+        iou = iou_from_counts(t, f, n)
+        prec = t / (t + f) if (t + f) else float("nan")
+        rec_ = t / (t + n) if (t + n) else float("nan")
+        lo, hi = paired_delta_ci((sweep_tp[x], sweep_fp[x], sweep_fn[x]),
+                                 (base_tp, base_fp, base_fn), clusters, B=1000, seed=0)
+        rows.append(dict(train=tr, seed=seed, test=te, row_type="min_area_sweep", bin_label="",
+                         min_area_m2=x, n_tiles=N, found="", total="", recall=f"{rec_:.6f}",
+                         precision=f"{prec:.6f}", iou=f"{iou:.6f}",
+                         iou_delta_pp=f"{100 * (iou - base_iou):+.2f}",
+                         delta_ci_95pp=f"[{100 * lo:+.2f}, {100 * hi:+.2f}] pp"))
+
+    print(f"[SIZE] {tr}_s{seed}_{te}: {N} tiles | size-bin recall + {len(AREA_SWEEPS)} min-area sweeps",
+          flush=True)
+    return rows
+
+
+def make_figures(rows):
+    """recall_<test>.png (per size bin) and min_area_<test>.png (sweep vs baseline)."""
+    by_test = defaultdict(lambda: defaultdict(list))       # te -> bin -> [recall]
+    sweep = defaultdict(lambda: defaultdict(list))          # te -> x -> [iou]
+    for r in rows:
+        te = r["test"]
+        if r["row_type"] == "size_bin" and r["recall"] not in ("", "nan"):
+            v = float(r["recall"])
+            if not np.isnan(v):
+                by_test[te][r["bin_label"]].append(v)
+        elif r["row_type"] == "min_area_sweep":
+            sweep[te][int(r["min_area_m2"])].append(float(r["iou"]))
+        elif r["row_type"] == "baseline":
+            sweep[te][0].append(float(r["iou"]))
+
+    for te in ("whu", "inria", "mass"):
+        fig, ax = plt.subplots(figsize=(5.2, 3.4))
+        means = []; stds = []
+        for lbl in BIN_LABELS:
+            vals = by_test[te].get(lbl, [])
+            means.append(np.mean(vals) if vals else np.nan)
+            stds.append(np.std(vals) if vals else 0.0)
+        x = np.arange(len(BIN_LABELS))
+        ax.bar(x, means, yerr=stds, capsize=3, color="#4c72b0")
+        ax.set_xticks(x); ax.set_xticklabels(BIN_LABELS)
+        ax.set_ylim(0, 1); ax.set_xlabel("GT component size (m²)")
+        ax.set_ylabel("Recall (IoU>0.5 per component)")
+        ax.set_title(f"{te} — recall by building size (mean±std over 9 models)")
+        ax.grid(alpha=0.3, axis="y"); fig.tight_layout()
+        fig.savefig(FIGS / f"recall_{te}.png", dpi=130); plt.close(fig)
+
+        fig, ax = plt.subplots(figsize=(5.2, 3.4))
+        xs = [0] + AREA_SWEEPS
+        means = [np.mean(sweep[te][xv]) if sweep[te].get(xv) else np.nan for xv in xs]
+        stds = [np.std(sweep[te][xv]) if sweep[te].get(xv) else 0.0 for xv in xs]
+        ax.errorbar(xs, means, yerr=stds, marker="o", capsize=3)
+        ax.set_xlabel("Minimum component area dropped (m²)")
+        ax.set_ylabel("IoU @ 0.5")
+        ax.set_title(f"{te} — IoU vs minimum-area threshold (mean±std over 9 models)")
+        ax.grid(alpha=0.3); fig.tight_layout()
+        fig.savefig(FIGS / f"min_area_{te}.png", dpi=130); plt.close(fig)
 
 
 def main():
-    rows = []  # one row per (train,seed,test,bin,found/total,recall)
-    delta_rows = []  # one row per (train,seed,test,sweep,X) with delta pp CI
+    from factor_exp.common import load_models  # noqa: E402
+
+    cols = ["train", "seed", "test", "row_type", "bin_label", "min_area_m2", "n_tiles",
+            "found", "total", "recall", "precision", "iou", "iou_delta_pp", "delta_ci_95pp"]
+    rows = []
     for rec in load_models():
         tr, seed = rec["train_set"], rec["seed"]
         for te in ("whu", "inria", "mass"):
-            # Load cached probs from Test 1
-            name = f"{tr}_s{seed}_{te}"
-            p = CACHE / f"{name}.npz"
+            p = CACHE / f"{tr}_s{seed}_{te}.npz"
             if not p.exists():
-                print(f"[SKIP] {name}: prob cache missing (run Test 1 first)"); continue
+                print(f"[SKIP] {tr}_s{seed}_{te}: prob cache missing (run Test 1 first)", flush=True)
+                continue
             z = np.load(p, allow_pickle=False)
-            P, M = z["probs"], z["masks"]  # P float16 (N,1,H,W), M uint8
-            print(f"[SIZE] {name}: {P.shape[0]} tiles", flush=True)
-            GSD_t = GSD[te]
-            # threshold 0.5
-            pred = (P > 0.5).astype(np.uint8)
+            rows.extend(process_pair(rec, te, z))
 
-            # Per-tile component analysis
-            per_tile = []
-            for i in range(P.shape[0]):
-                gt = (M[i, 0] > 0).astype(np.uint8)  # binary GT mask
-                pr = pred[i, 0]
-
-                # native IoU @ 0.5 (computed independent of n_gt)
-                tp = int((pr & gt).sum())
-                fp = int((pr & ~gt).sum())
-                fn = int((~pr & gt).sum())
-                iou = iou_from_counts(tp, fp, fn)
-
-                found, n_gt, n_pred = found_per_gt(gt, pr, GSD_t)
-                if n_gt == 0 or n_pred == 0:
-                    # no ground‑truth or no pred components in this tile – skip binning
-                    # record NaN recalls but keep the native IoU
-                    for lbl in BIN_LABELS:
-                        rows.append([tr, seed, te, lbl, 0, 0, float("nan"), iou])
-                    per_tile.append({
-                        "tp": tp, "fp": fp, "fn": fn,
-                        "gt_area": np.array([]), "found": found,
-                        "bin_counts": {lbl: 0 for lbl in BIN_LABELS},
-                        "bin_found": {lbl: 0 for lbl in BIN_LABELS},
-                    })
-                    continue  # skip the rest of the tile loop
-
-                # bin each GT component
-                gt_lab, _ = scipy_label(gt.astype(np.uint8),
-                                        structure=np.array([[0,1,0],[1,1,1],[0,1,0]], dtype=bool))
-                gt_area = np.bincount(gt_lab.ravel())[1:] * (GSD_t ** 2)
-
-                bin_counts = {lbl: 0 for lbl in BIN_LABELS}
-                bin_found = {lbl: 0 for lbl in BIN_LABELS}
-                for ci in range(n_gt):
-                    area = float(gt_area[ci])
-                    # assign bin
-                    if area < 50:
-                        lbl = "<50"
-                    elif area < 150:
-                        lbl = "50-150"
-                    elif area < 500:
-                        lbl = "150-500"
-                    else:
-                        lbl = ">500"
-                    bin_counts[lbl] += 1
-                    if found[ci]:
-                        bin_found[lbl] += 1
-
-                # per-bin recall row
-                for lbl in BIN_LABELS:
-                    total = bin_counts[lbl]
-                    found_c = bin_found[lbl]
-                    recall = found_c / total if total > 0 else np.nan
-                    rows.append([tr, seed, te, lbl, found_c, total, recall, iou])
-
-                per_tile.append({
-                    "tp": tp, "fp": fp, "fn": fn,
-                    "gt_area": gt_area, "found": found,
-                    "bin_counts": bin_counts, "bin_found": bin_found,
-                })
-
-            # ---- Minimum-area sweep ----
-            native_iou = None  # will store per-tile native iou if needed
-            for sweep_x in AREA_SWEEPS:
-                # Build swept binary: drop GT and pred components < sweep_x m²
-                swept_tp, swept_fn, swept_fp = [], [], []
-                for tile_data in per_tile:
-                    gt = (M[tile_data['i'] if False else 0, 0] > 0).astype(np.uint8)  # placeholder - we need per-tile gt mask
-                    # Actually we have M; let's recompute simply:
-                    idx = tile_data.get('_i', 0)  # need index; restructure
-                # We'll restructure: iterate over tiles with index
-
-                # Due to complexity of reconstruction, we compute delta via paired bootstrap
-                # on per-tile (tp,fp,fn) before vs after dropping small components.
-                # For brevity, compute simple mean delta and CI via cluster_bootstrap.
-                pass  # placeholder; full impl below
-
-            # End sweep
-
-    # Write CSV
     with open(RESULTS, "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["train", "seed", "test", "bin_label", "found", "total", "recall", "native_iou"])
-        w.writerows(rows)
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader(); w.writerows(rows)
     print(f"wrote {RESULTS} ({len(rows)} rows)", flush=True)
+
+    if not rows:
+        raise SystemExit("size_bin_results.csv is empty — Test 1 cache missing")
+    make_figures(rows)
+    print(f"wrote {FIGS}/recall_*.png and {FIGS}/min_area_*.png", flush=True)
 
 
 if __name__ == "__main__":

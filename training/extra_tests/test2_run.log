@@ -1,9 +1,29 @@
-[SIZE] inria_s42_whu: 2416 tiles
-Traceback (most recent call last):
-  File "/home/bcilab/DSAI/repo/training/extra_tests/run_test2.py", line 178, in <module>
-    main()
-    ~~~~^^
-  File "/home/bcilab/DSAI/repo/training/extra_tests/run_test2.py", line 128, in main
-    if found[ci]:
-       ~~~~~^^^^
-IndexError: index 0 is out of bounds for axis 0 with size 0
+[SIZE] inria_s42_whu: 2416 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] inria_s42_inria: 2025 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] inria_s42_mass: 40 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] inria_s43_whu: 2416 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] inria_s43_inria: 2025 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] inria_s43_mass: 40 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] inria_s44_whu: 2416 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] inria_s44_inria: 2025 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] inria_s44_mass: 40 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] mass_s42_whu: 2416 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] mass_s42_inria: 2025 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] mass_s42_mass: 40 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] mass_s43_whu: 2416 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] mass_s43_inria: 2025 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] mass_s43_mass: 40 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] mass_s44_whu: 2416 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] mass_s44_inria: 2025 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] mass_s44_mass: 40 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] whu_s42_whu: 2416 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] whu_s42_inria: 2025 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] whu_s42_mass: 40 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] whu_s43_whu: 2416 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] whu_s43_inria: 2025 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] whu_s43_mass: 40 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] whu_s44_whu: 2416 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] whu_s44_inria: 2025 tiles | size-bin recall + 3 min-area sweeps
+[SIZE] whu_s44_mass: 40 tiles | size-bin recall + 3 min-area sweeps
+wrote /home/bcilab/DSAI/repo/training/extra_tests/size_bin_results.csv (216 rows)
+wrote /home/bcilab/DSAI/repo/training/extra_tests/figures/size_bins/recall_*.png and /home/bcilab/DSAI/repo/training/extra_tests/figures/size_bins/min_area_*.png
