@@ -1,0 +1,9 @@
+[SIZE] inria_s42_whu: 2416 tiles
+Traceback (most recent call last):
+  File "/home/bcilab/DSAI/repo/training/extra_tests/run_test2.py", line 178, in <module>
+    main()
+    ~~~~^^
+  File "/home/bcilab/DSAI/repo/training/extra_tests/run_test2.py", line 128, in main
+    if found[ci]:
+       ~~~~~^^^^
+IndexError: index 0 is out of bounds for axis 0 with size 0

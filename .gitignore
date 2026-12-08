@@ -39,3 +39,8 @@ runs_smoke/
 .DS_Store
 .vscode/
 .idea/
+
+# M5 extra tests — large/derived artifacts
+training/extra_tests/prob_cache/
+training/extra_tests/_adabn_tmp/
+training/extra_tests/__pycache__/

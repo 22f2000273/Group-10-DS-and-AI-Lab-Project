@@ -1,0 +1,30 @@
+/home/bcilab/DSAI/repo/training/extra_tests/run_threshold.py:36: RuntimeWarning: overflow encountered in exp
+  return (1 / (1 + np.exp(-x))).astype(np.float16)
+[THRESHOLD] inria_s42_whu: cached 2416 tiles
+[THRESHOLD] inria_s42_inria: cached 2025 tiles
+[THRESHOLD] inria_s42_mass: cached 40 tiles
+[THRESHOLD] inria_s43_whu: cached 2416 tiles
+[THRESHOLD] inria_s43_inria: cached 2025 tiles
+[THRESHOLD] inria_s43_mass: cached 40 tiles
+[THRESHOLD] inria_s44_whu: cached 2416 tiles
+[THRESHOLD] inria_s44_inria: cached 2025 tiles
+[THRESHOLD] inria_s44_mass: cached 40 tiles
+[THRESHOLD] mass_s42_whu: cached 2416 tiles
+[THRESHOLD] mass_s42_inria: cached 2025 tiles
+[THRESHOLD] mass_s42_mass: cached 40 tiles
+[THRESHOLD] mass_s43_whu: cached 2416 tiles
+[THRESHOLD] mass_s43_inria: cached 2025 tiles
+[THRESHOLD] mass_s43_mass: cached 40 tiles
+[THRESHOLD] mass_s44_whu: cached 2416 tiles
+[THRESHOLD] mass_s44_inria: cached 2025 tiles
+[THRESHOLD] mass_s44_mass: cached 40 tiles
+[THRESHOLD] whu_s42_whu: cached 2416 tiles
+[THRESHOLD] whu_s42_inria: cached 2025 tiles
+[THRESHOLD] whu_s42_mass: cached 40 tiles
+[THRESHOLD] whu_s43_whu: cached 2416 tiles
+[THRESHOLD] whu_s43_inria: cached 2025 tiles
+[THRESHOLD] whu_s43_mass: cached 40 tiles
+[THRESHOLD] whu_s44_whu: cached 2416 tiles
+[THRESHOLD] whu_s44_inria: cached 2025 tiles
+[THRESHOLD] whu_s44_mass: cached 40 tiles
+wrote /home/bcilab/DSAI/repo/training/extra_tests/threshold_results.csv (27 pairs), 27 curve figures

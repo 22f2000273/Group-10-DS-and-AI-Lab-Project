@@ -1,0 +1,55 @@
+SANITY GATE — plain IoU at threshold 0.5 vs identity matrix
+
+inria->whu  : got 0.7313001586 | expected 0.7313 | OK
+inria->inria: got 0.7394216447 | expected 0.7394 | OK
+inria->mass : got 0.3082853232 | expected 0.3083 | OK
+inria->whu  : got 0.7277130432 | expected 0.7313 | FAIL
+inria->inria: got 0.7383622578 | expected 0.7394 | FAIL
+inria->mass : got 0.2858124289 | expected 0.3083 | FAIL
+inria->whu  : got 0.7333532565 | expected 0.7313 | FAIL
+inria->inria: got 0.7378048802 | expected 0.7394 | FAIL
+inria->mass : got 0.2896946713 | expected 0.3083 | FAIL
+mass ->whu  : got 0.5669660884 | expected 0.5670 | OK
+mass ->inria: got 0.1952001059 | expected 0.1952 | OK
+mass ->mass : got 0.6866227392 | expected 0.6866 | OK
+mass ->whu  : got 0.5396735304 | expected 0.5670 | FAIL
+mass ->inria: got 0.2145722263 | expected 0.1952 | FAIL
+mass ->mass : got 0.6864008073 | expected 0.6866 | FAIL
+mass ->whu  : got 0.5378311953 | expected 0.5670 | FAIL
+mass ->inria: got 0.3095700818 | expected 0.1952 | FAIL
+mass ->mass : got 0.6794723160 | expected 0.6866 | FAIL
+whu  ->whu  : got 0.8782566365 | expected 0.8783 | OK
+whu  ->inria: got 0.4021628808 | expected 0.4022 | OK
+whu  ->mass : got 0.3697939538 | expected 0.3698 | OK
+whu  ->whu  : got 0.8785948953 | expected 0.8783 | FAIL
+whu  ->inria: got 0.3737250338 | expected 0.4022 | FAIL
+whu  ->mass : got 0.3752057719 | expected 0.3698 | FAIL
+whu  ->whu  : got 0.8619522293 | expected 0.8783 | FAIL
+whu  ->inria: got 0.3676756045 | expected 0.4022 | FAIL
+whu  ->mass : got 0.3750060662 | expected 0.3698 | FAIL
+
+Mismatches: 18
+  ('inria', 'whu', 0.7277130431762286, 0.7313)
+  ('inria', 'inria', 0.7383622577773538, 0.7394)
+  ('inria', 'mass', 0.28581242891298636, 0.3083)
+  ('inria', 'whu', 0.7333532564895406, 0.7313)
+  ('inria', 'inria', 0.7378048802296456, 0.7394)
+  ('inria', 'mass', 0.2896946712959216, 0.3083)
+  ('mass', 'whu', 0.5396735304322489, 0.567)
+  ('mass', 'inria', 0.21457222633153492, 0.1952)
+  ('mass', 'mass', 0.68640080725436, 0.6866)
+  ('mass', 'whu', 0.5378311952671402, 0.567)
+  ('mass', 'inria', 0.30957008184600593, 0.1952)
+  ('mass', 'mass', 0.6794723160240911, 0.6866)
+  ('whu', 'whu', 0.8785948953029289, 0.8783)
+  ('whu', 'inria', 0.37372503380116895, 0.4022)
+  ('whu', 'mass', 0.37520577186540216, 0.3698)
+  ('whu', 'whu', 0.8619522293238854, 0.8783)
+  ('whu', 'inria', 0.3676756044677862, 0.4022)
+  ('whu', 'mass', 0.37500606616977994, 0.3698)
+
+Identity matrix (new numbers):
+  whu: 0.861952, 0.367676, 0.375006
+  inria: 0.733353, 0.737805, 0.289695
+  mass: 0.537831, 0.309570, 0.679472
+SANITY GATE FAILED — stop

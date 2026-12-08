@@ -1,0 +1,263 @@
+================================================================================
+DSAI PROJECT SESSION LOG — M4 HPO -> M5 -> M5_UPDATED -> CURRENT STATUS
+================================================================================
+Generated: Mon Dec  7 2026  ~18:45
+Repo root : /home/bcilab/DSAI/repo
+
+================================================================================
+1. SESSION OVERVIEW (what we did, in order)
+================================================================================
+
+This session covered three main bodies of work:
+
+  A) M4_HPO — Hyperparameter Optimization (done before this session / earlier)
+     - Trained HPO experiments across multiple phases:
+         phase1_whu_lr3e4, phase1_inria_lr3e4, phase1_mass_lr3e4
+         phase2_inria_sgd
+         phase3_whu_seed43/44, phase3_inria_seed43/44, phase3_mass_seed43/44
+     - Outputs: best.pt checkpoints in runs/hpo/<name>/
+     - Summaries: training/hpo_summary*.csv / all_results_tracker.csv
+     - These HPO checkpoints were then selected and promoted into the M5
+       factor-isolation registry (training/factor_isolation/models.json).
+
+  B) M5 — Factor Isolation Experiments (the main body of this session)
+     - 9 tuned models x 3 test sets (whu, inria, mass) = 27 model×test pairs
+       x 3 seeds (42, 43, 44).
+     - M5 used the M4 HPO checkpoints as baselines and isolated three factors:
+         Phase 1 — Resolution sweep
+         Phase 2 — Annotation boundaries
+         Phase 3 — Appearance
+     - Additional combined experiment (phase4) and analysis/bootstrap (phase5).
+
+  C) M5_UPDATED — Refinement and extra analysis tests (this session's new work)
+     - SANITY GATE: verified seed-42 IoU at threshold 0.5 matches the identity
+       matrix (9/9 checks OK).
+     - TEST 1 — Threshold sweep (0.10–0.90 step 0.05) on cached probability maps:
+         IoU, precision, recall, histogram-AP per threshold; best threshold
+         selection; paired-bootstrap CI on delta vs threshold 0.5; per-pair curve
+         PNGs. COMPLETED.
+     - TEST 2 — Size-bin recall + minimum-area sweep (15/30/50 m²) with
+       bootstrap CIs. Currently running (single-threaded, ~pair 15/27).
+     - Test 3 — AdaBN recalibration (all-BN vs encoder-only BN) without updating
+       weights. Rewritten with ProcessPoolExecutor to avoid Pool shutdown
+       deadlock; running on 105 CPU cores (~45% complete).
+
+================================================================================
+2. CURRENT STATUS (as of ~18:45, Mon Dec  7)
+================================================================================
+
+Test 1 — THRESHOLD SWEEP:  COMPLETE
+  - File: training/extra_tests/threshold_results.csv (27 rows)
+  - Figures: training/extra_tests/figures/threshold_*.png (27 PNGs)
+  - Cached probs: training/extra_tests/prob_cache/ (17 GB)
+  - Headline results:
+      Best threshold (IoU-max): ~0.41 (range 0.10–0.70)
+      IoU @ 0.5: mean 0.5485 (range 0.2461–0.8221)
+      Best-threshold IoU: mean 0.5520
+      Precision @ 0.5: 0.6701  |  Recall @ 0.5: 0.7166
+      Average Precision: 0.7006 (range 0.3380–0.9422)
+      Delta IoU (best − 0.5): all 27 pairs positive, mean +0.26 pp
+
+Test 2 — SIZE-BIN RECALL + MIN-AREA SWEEP:  RUNNING
+  - Script: training/extra_tests/run_test2.py (single-threaded)
+  - Log: training/extra_tests/test2_run105.log
+  - Progress: on ~pair 15/27 (mass_s42_mass / mass_s44_whu area)
+  - Expected outputs:
+      training/extra_tests/size_bin_recall.csv
+      training/extra_tests/size_bin_delta.csv
+      training/extra_tests/figures/size_bins/recall_{whu,inria,mass}.png
+  - ETA: ~2 hours (~20:40)
+
+Test 3 — ADABN RECALIBRATION (all-BN vs encoder-only):  RUNNING
+  - Script: training/extra_tests/run_test3.py (robust ProcessPoolExecutor)
+  - Log: training/extra_tests/test3_run105.log
+  - Progress: ~45% complete (last tasks at ~136/302), rate ~37.6 s/batch
+  - Workers: 106 processes (105 workers + main), CPU-only
+  - Expected output: training/extra_tests/adabn_results.csv (54 rows)
+  - ETA: ~1.5 hours (~20:25)
+
+GPU STATUS:
+  - Our jobs use CUDA_VISIBLE_DEVICES="" (hidden from GPU).
+  - GPU shows 0% util for our jobs; ~20 GB memory used is the user's separate
+    comfyui task (PID 3762165), NOT our tests.
+  - GPU is free for the user's other task.
+
+CPU STATUS:
+  - 128 cores total; load ~41–43 (balanced, no oversubscription).
+  - Test 3 uses 105 workers × 1 thread each.
+  - Test 2 runs single-threaded.
+
+================================================================================
+3. FILE STRUCTURE (key paths under /home/bcilab/DSAI/repo)
+================================================================================
+
+/home/bcilab/DSAI/repo/
+├── src/                         # model, dataset, data utilities
+│   ├── models/model.py          # U-Net architecture (inc, down1..4, up1..4)
+│   └── data/dataset.py          # TileDataset (lazy loading)
+│
+├── factor_exp/                  # core experiment engine
+│   ├── config.py                # DATA, FOLDER paths
+│   ├── common.py                # load_models(), load_model(rec)  <-- NOTE:
+│   │                              line 25: model.cuda() if available
+│   ├── runner.py                # evaluate_condition(model, test_set)
+│   └── metrics_ext.py           # iou_from_counts, paired_delta_ci, cluster_bootstrap
+│
+├── runs/hpo/                    # M4 HPO checkpoints (best.pt)
+│   ├── phase1_whu_lr3e4/
+│   ├── phase1_inria_lr3e4/
+│   ├── phase1_mass_lr3e4/
+│   ├── phase2_inria_sgd/
+│   ├── phase3_whu_seed43/44/
+│   ├── phase3_inria_seed43/44/
+│   └── phase3_mass_seed43/44/
+│
+├── training/                    # all experiment outputs
+│   ├── hpo_summary*.csv
+│   ├── all_results_tracker.csv
+│   ├── factor_isolation/
+│   │   ├── models.json          # 9 tuned models x 3 seeds (checkpoint paths)
+│   │   ├── all_results_tracker.csv
+│   │   └── ...
+│   └── extra_tests/             # <-- THIS SESSION'S OUTPUTS
+│       ├── sanity_gate.py
+│       ├── sanity_gate.txt      # PASSED (9/9 seed-42 IoU checks)
+│       ├── sanity_run.log
+│       ├── run_threshold.py
+│       ├── threshold_run.log
+│       ├── threshold_results.csv   (DONE — 27 rows)
+│       ├── figures/threshold_*.png (27 PNGs)
+│       ├── prob_cache/              (17 GB cached probability maps)
+│       ├── run_test2.py
+│       ├── test2_run105.log         (RUNNING)
+│       ├── size_bin_recall.csv      (pending)
+│       ├── size_bin_delta.csv       (pending)
+│       ├── figures/size_bins/       (pending)
+│       ├── run_test3.py             (robust ProcessPoolExecutor version)
+│       ├── test3_run105.log         (RUNNING ~45%)
+│       ├── adabn_results.csv        (pending)
+│       ├── _adabn_tmp/              (per-task temp JSONs)
+│       └── figures/adabn/           (pending)
+│
+└── group-10-ds-and-ai-lab-project/ (top-level project folder)
+
+================================================================================
+4. KEY SCRIPTS AND HOW THEY WORK
+================================================================================
+
+training/extra_tests/sanity_gate.py
+  Loads each model from models.json, runs evaluate_condition at threshold 0.5,
+  compares IoU to the reference identity matrix (seed 42 reference).
+  Result: 9/9 seed-42 pairs match at 4 decimals.
+
+training/extra_tests/run_threshold.py
+  Loads cached probability maps (prob_cache/*.npz), sweeps thresholds
+  0.10–0.90 step 0.05, computes IoU/precision/recall/AP per threshold,
+  finds best threshold per pair, paired-bootstrap CI on delta vs 0.5,
+  writes threshold_results.csv + figures/threshold_*.png.
+
+training/extra_tests/run_test2.py
+  Reads prob_cache, runs scipy.ndimage.label per tile for GT/pred components,
+  bins GT components by area (<50 / 50–150 / 150–500 / >500 m²),
+  computes per-bin recall, min-area sweeps (15/30/50 m²),
+  paired-bootstrap CI on delta IoU. Outputs size_bin_recall.csv +
+  size_bin_delta.csv + figures/size_bins/recall_*.png.
+  NOTE: single-threaded; slower but correct.
+
+training/extra_tests/run_test3.py  (CURRENT ROBUST VERSION)
+  For each (model, test, variant) tuple: resets BN stats, runs ONE full
+  test-set forward in model.train() mode (updates BN running stats only),
+  evaluates in model.eval(). Two variants:
+    variant="all"      -> all BN layers update
+    variant="encoder_only" -> only inc+down1..down4 BN update (decoder frozen)
+  Uses ProcessPoolExecutor (105 workers), each worker torch.set_num_threads(1),
+  writes per-task JSON to training/extra_tests/_adabn_tmp/ then merges into
+  adabn_results.csv. Avoids the old multiprocessing.Pool shutdown deadlock.
+
+================================================================================
+5. IMPORTANT CODE DETAILS / GOTCHAS (read before modifying)
+================================================================================
+
+- factor_exp/common.py load_model() line 25:
+    return model.cuda() if torch.cuda.is_available() else model
+  This forces every model onto GPU at load time, creating a ~562 MiB CUDA
+  context per process even if you later call .cpu(). To run purely on CPU,
+  launch with CUDA_VISIBLE_DEVICES="" (we did this for test2/test3).
+
+- multiprocessing.Pool deadlock: pool.__exit__() join() can hang forever
+  when workers are idle waiting for tasks. Fixed by switching to
+  ProcessPoolExecutor + as_completed + per-task file writes.
+
+- Oversubscription: do NOT let each worker spawn default torch threads
+  (~20 each). Pin 1 thread per worker:
+      torch.set_num_threads(1)
+      env: OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+
+- Background jobs: always launch with
+      setsid nohup env PYTHONPATH=. ... python3 -u script.py > log 2>&1 < /dev/null & disown
+  Without setsid, the bash tool kills the process group on timeout.
+
+- Test data sizes: whu=2416 tiles, inria=2025 tiles, mass=40 tiles.
+  Batch size 8 => whu ~302 batches, inria ~254 batches, mass ~5 batches.
+
+================================================================================
+6. EXPECTED COMPLETION TIMES (estimate)
+================================================================================
+
+Test 3 (AdaBN): 54 tasks x ~302 batches x ~37.6 s/batch,
+  all 54 run in parallel on 105 workers -> wall clock ~1.5 h
+  ETA: ~20:25 (from ~18:45)
+
+Test 2 (size-bin): 27 pairs single-threaded scipy labeling,
+  ~2 h from start (~17:13) -> ETA ~20:40
+
+After both finish:
+  - adabn_results.csv        (Test 3 results, 54 rows)
+  - size_bin_recall.csv      (Test 2 results)
+  - size_bin_delta.csv       (Test 2 min-area sweep CIs)
+  - figures/size_bins/recall_{whu,inria,mass}.png
+
+================================================================================
+7. HOW TO CHECK STATUS / MONITOR
+================================================================================
+
+Check if still running:
+  pgrep -fc 'run_test[3].py'   (Test 3 workers)
+  pgrep -fc 'run_test[2].py'   (Test 2)
+
+Check progress (tqdm bars in logs):
+  tail -c 1000 training/extra_tests/test3_run105.log | tr '\r' '\n' | grep -E "/[0-9]+ "
+  tail -c 300  training/extra_tests/test2_run105.log | tr '\r' '\n' | tail -2
+
+Check GPU (should stay 0% util for our jobs):
+  nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader
+
+Check load:
+  cat /proc/loadavg   (should stay ~40–50 on 128 cores)
+
+Check outputs once done:
+  ls -la training/extra_tests/adabn_results.csv
+  ls -la training/extra_tests/size_bin_recall.csv size_bin_delta.csv
+
+================================================================================
+8. COMMANDS TO RELAUNCH (if needed)
+================================================================================
+
+Test 3 (robust, 105 cores, CPU-only):
+  cd /home/bcilab/DSAI/repo
+  setsid nohup env PYTHONPATH=. CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+    python3 -u training/extra_tests/run_test3.py > test3_run105.log 2>&1 < /dev/null & disown
+
+Test 2 (single-threaded, CPU-only):
+  setsid nohup env PYTHONPATH=. CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+    python3 -u training/extra_tests/run_test2.py > test2_run105.log 2>&1 < /dev/null & disown
+
+Kill everything:
+  pkill -9 -f 'run_test[3]\.py'
+  pkill -9 -f 'run_test[2]\.py'
+
+================================================================================
+END OF SESSION LOG
+================================================================================

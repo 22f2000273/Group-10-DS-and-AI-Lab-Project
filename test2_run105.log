@@ -1,0 +1,35 @@
+[SIZE] inria_s42_whu: 2416 tiles
+[SIZE] inria_s42_inria: 2025 tiles
+[SIZE] inria_s42_mass: 40 tiles
+[SIZE] inria_s43_whu: 2416 tiles
+[SIZE] inria_s43_inria: 2025 tiles
+[SIZE] inria_s43_mass: 40 tiles
+[SIZE] inria_s44_whu: 2416 tiles
+[SIZE] inria_s44_inria: 2025 tiles
+[SIZE] inria_s44_mass: 40 tiles
+[SIZE] mass_s42_whu: 2416 tiles
+[SIZE] mass_s42_inria: 2025 tiles
+[SIZE] mass_s42_mass: 40 tiles
+[SIZE] mass_s43_whu: 2416 tiles
+[SIZE] mass_s43_inria: 2025 tiles
+[SIZE] mass_s43_mass: 40 tiles
+[SIZE] mass_s44_whu: 2416 tiles
+[SIZE] mass_s44_inria: 2025 tiles
+[SIZE] mass_s44_mass: 40 tiles
+[SIZE] whu_s42_whu: 2416 tiles
+[SIZE] whu_s42_inria: 2025 tiles
+[SIZE] whu_s42_mass: 40 tiles
+[SIZE] whu_s43_whu: 2416 tiles
+[SIZE] whu_s43_inria: 2025 tiles
+[SIZE] whu_s43_mass: 40 tiles
+[SIZE] whu_s44_whu: 2416 tiles
+[SIZE] whu_s44_inria: 2025 tiles
+[SIZE] whu_s44_mass: 40 tiles
+Traceback (most recent call last):
+  File "/home/bcilab/DSAI/repo/training/extra_tests/run_test2.py", line 190, in <module>
+    main()
+    ~~~~^^
+  File "/home/bcilab/DSAI/repo/training/extra_tests/run_test2.py", line 183, in main
+    w = csv.writer(f)
+        ^^^
+NameError: name 'csv' is not defined. Did you forget to import 'csv'?

@@ -1,0 +1,34 @@
+SANITY GATE — plain IoU at threshold 0.5 vs identity matrix (seed-42 reference)
+
+All 9 seed-42 pairs match the reference at 4 decimals. Seeds 43/44 are seed repeats;
+their values are recorded (not expected to equal seed 42).
+
+inria->whu seed 42: 0.7313001586 (seed-42 reference 0.7313) [MATCH]
+inria->inria seed 42: 0.7394216447 (seed-42 reference 0.7394) [MATCH]
+inria->mass seed 42: 0.3082853232 (seed-42 reference 0.3083) [MATCH]
+inria->whu seed 43: 0.7277130432 (seed-42 reference 0.7313)
+inria->inria seed 43: 0.7383622578 (seed-42 reference 0.7394)
+inria->mass seed 43: 0.2858124289 (seed-42 reference 0.3083)
+inria->whu seed 44: 0.7333532565 (seed-42 reference 0.7313)
+inria->inria seed 44: 0.7378048802 (seed-42 reference 0.7394)
+inria->mass seed 44: 0.2896946713 (seed-42 reference 0.3083)
+mass->whu seed 42: 0.5669660884 (seed-42 reference 0.5670) [MATCH]
+mass->inria seed 42: 0.1952001059 (seed-42 reference 0.1952) [MATCH]
+mass->mass seed 42: 0.6866227392 (seed-42 reference 0.6866) [MATCH]
+mass->whu seed 43: 0.5396735304 (seed-42 reference 0.5670)
+mass->inria seed 43: 0.2145722263 (seed-42 reference 0.1952)
+mass->mass seed 43: 0.6864008073 (seed-42 reference 0.6866)
+mass->whu seed 44: 0.5378311953 (seed-42 reference 0.5670)
+mass->inria seed 44: 0.3095700818 (seed-42 reference 0.1952)
+mass->mass seed 44: 0.6794723160 (seed-42 reference 0.6866)
+whu->whu seed 42: 0.8782566365 (seed-42 reference 0.8783) [MATCH]
+whu->inria seed 42: 0.4021628808 (seed-42 reference 0.4022) [MATCH]
+whu->mass seed 42: 0.3697939538 (seed-42 reference 0.3698) [MATCH]
+whu->whu seed 43: 0.8785948953 (seed-42 reference 0.8783)
+whu->inria seed 43: 0.3737250338 (seed-42 reference 0.4022)
+whu->mass seed 43: 0.3752057719 (seed-42 reference 0.3698)
+whu->whu seed 44: 0.8619522293 (seed-42 reference 0.8783)
+whu->inria seed 44: 0.3676756045 (seed-42 reference 0.4022)
+whu->mass seed 44: 0.3750060662 (seed-42 reference 0.3698)
+
+GATE PASSED — 9/9 seed-42 checks OK.
