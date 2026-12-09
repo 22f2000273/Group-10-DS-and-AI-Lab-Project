@@ -1,6 +1,6 @@
 # User Guide — Rooftop Detection Demo
 
-> **Status: the demo is planned and not yet live.** This guide describes how the demo will work once it is deployed on Hugging Face Spaces. The link will be added here after deployment: **TODO — demo URL to be added.**
+> **Status: the demo files are staged on Hugging Face Spaces: https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo.** That page is currently a static landing page (the free account cannot host a running Gradio app), so to try the demo, run the app locally from the repository's `app/` folder — this guide describes exactly what you will see.
 
 ---
 
@@ -66,7 +66,7 @@ In **Compare all three** mode, the three overlays appear side by side, with each
 
 ## 7. Screenshots
 
-TODO — example screenshots (upload → run → overlay, and the three-model comparison) will be added after the demo is deployed.
+Example screenshots from the local test run are in the repository at `app/screenshots/` (`single_model.png` and `compare_all.png`).
 
 ## 8. More information
 
