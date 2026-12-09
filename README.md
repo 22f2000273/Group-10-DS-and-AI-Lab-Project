@@ -13,6 +13,10 @@ We train one standard model — a plain **U-Net trained from scratch** — separ
 
 The work has three completed parts: **M4** (original common-settings runs), **M4-HPO** (per-dataset tuning by validation IoU, with a second transfer matrix) and **M5** (test-time factor isolation on frozen models).
 
+## Demo (Milestone 6)
+
+The three tuned models can be tried in a Gradio demo: upload an aerial tile (or use a bundled example) and see the predicted rooftop mask from each model — or all three side by side, with a threshold slider. The demo files, including the three model checkpoints, are staged on Hugging Face Spaces: https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo. That Space currently serves a static landing page, because the free account cannot host a running Gradio Space; the app runs locally from the `app/` folder in this repository (see `app/README.md`).
+
 ## Objectives
 
 1. **Measure** the cross-dataset performance drop with a fixed model and a fixed protocol (the 3 × 3 train/test transfer matrix), and investigate how sensitive the scores are to three dataset properties: image resolution, appearance, and annotation boundaries.
