@@ -15,7 +15,7 @@ The work has three completed parts: **M4** (original common-settings runs), **M4
 
 ## Demo (Milestone 6)
 
-The three tuned models can be tried in a Gradio demo: upload an aerial tile (or use a bundled example) and see the predicted rooftop mask from each model — or all three side by side, with a threshold slider. The demo files, including the three model checkpoints, are staged on Hugging Face Spaces: https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo. That Space currently serves a static landing page, because the free account cannot host a running Gradio Space; the app runs locally from the `app/` folder in this repository (see `app/README.md`).
+The three tuned models can be tried in a Gradio demo: upload an aerial tile (or use a bundled example) and see the predicted rooftop mask from each model — or all three side by side, with a threshold slider. The demo files, including the three model checkpoints, are staged on Hugging Face Spaces: https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo. The Space hosts the demo in static form; the application is in the `app/` folder of this repository (see `app/README.md`).
 
 ## Objectives
 
