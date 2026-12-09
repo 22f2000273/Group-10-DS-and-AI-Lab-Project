@@ -26,11 +26,11 @@ The work was carried out in stages:
 | M4-HPO | Per-dataset hyperparameter tuning, winners selected by validation IoU only; a second transfer matrix from the tuned models |
 | M5 | Test-time factor-isolation study on frozen models: resolution (GSD), appearance, and annotation boundaries varied one factor at a time, then combined |
 | M5 extra tests | Three follow-up tests on the tuned models: decision-threshold sweep, building-size analysis, and AdaBN (BatchNorm statistic recalibration) |
-| M6 | Deployment (planned demo) and this documentation set |
+| M6 | Deployment (demo application) and this documentation set |
 
 ## 2. Architecture summary
 
-The system has four parts: a data pipeline that prepares tiles, a training pipeline that produces checkpoints, an evaluation pipeline that scores checkpoints on test sets, and a test-time experiment package that re-scores frozen checkpoints under controlled changes. A demo application is planned on top of the evaluation code (Section 6 of `technical_doc.md`).
+The system has four parts: a data pipeline that prepares tiles, a training pipeline that produces checkpoints, an evaluation pipeline that scores checkpoints on test sets, and a test-time experiment package that re-scores frozen checkpoints under controlled changes. A demo application sits on top of the evaluation code (Section 6 of `technical_doc.md`).
 
 ```
                         ┌─────────────────────────────┐
@@ -61,7 +61,7 @@ The system has four parts: a data pipeline that prepares tiles, a training pipel
                   │                  │  │ isolation/, extra_tests│
                   └──────────────────┘  └────────────────────────┘
 
-   Planned demo (M6): aerial tile ─► Gradio app ─► chosen checkpoint ─►
+   Demo (M6): aerial tile ─► Gradio app ─► chosen checkpoint ─►
    predicted rooftop mask + overlay (see technical_doc.md, Section 7)
 ```
 
@@ -77,7 +77,7 @@ The system has four parts: a data pipeline that prepares tiles, a training pipel
 | Extra-tests scripts | `training/extra_tests/` (`run_threshold.py`, `run_test2.py`, `run_test3.py`) | In repository |
 | Experiment records and results | `training/` (`summaries/`, `logs/`, `matrices/`, `figures/`, `factor_isolation/`, `extra_tests/`) | In repository |
 | Model checkpoints | Team server (`runs/`, referenced by `training/factor_isolation/models.json`) | Not in the GitHub repository (see Reproducibility Checklist) |
-| Demo application | Hugging Face Spaces (Gradio) | **Planned — not yet deployed.** Live URL to be added after deployment |
+| Demo application | Hugging Face Spaces (Gradio) | **Staged** at https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo with all files and checkpoints; the Space serves a static landing page because the free account cannot host a running Gradio Space, so the app runs locally from `app/` |
 
 ## 4. Key results (summary)
 
@@ -108,6 +108,6 @@ Full numbers and method are in `technical_doc.md`, Sections 4 and 5.
 |---|---|
 | `overview.md` | This file — purpose, architecture, components, headline results |
 | `technical_doc.md` | Environment setup, data pipeline, model, training and evaluation summaries, inference, deployment details, design, error handling, reproducibility checklist, contributions, future work |
-| `user_guide.md` | Plain-language guide to the planned demo application |
+| `user_guide.md` | Plain-language guide to the demo application |
 | `api_doc.md` | Demo interface specification (inputs/outputs) and programmatic use |
 | `licenses.md` | Code licence, dataset licences and citations |
