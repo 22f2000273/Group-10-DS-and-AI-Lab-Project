@@ -77,7 +77,7 @@ The system has four parts: a data pipeline that prepares tiles, a training pipel
 | Extra-tests scripts | `training/extra_tests/` (`run_threshold.py`, `run_test2.py`, `run_test3.py`) | In repository |
 | Experiment records and results | `training/` (`summaries/`, `logs/`, `matrices/`, `figures/`, `factor_isolation/`, `extra_tests/`) | In repository |
 | Model checkpoints | Team server (`runs/`, referenced by `training/factor_isolation/models.json`) | Not in the GitHub repository (see Reproducibility Checklist) |
-| Demo application | Hugging Face Spaces (Gradio) | **Staged** at https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo with all files and checkpoints; the Space serves a static landing page because the free account cannot host a running Gradio Space, so the app runs locally from `app/` |
+| Demo application | Hugging Face Spaces (Gradio) | **Hosted as a static Space** at https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo; the application files are in the repository's `app/` folder |
 
 ## 4. Key results (summary)
 
