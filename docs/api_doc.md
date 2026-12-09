@@ -1,6 +1,6 @@
 # Interface Documentation — Demo Application
 
-> **Status: staged on Hugging Face Spaces.** The demo application and all its files, including the three model checkpoints, are staged at https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo. The Space currently serves a static landing page — the account is a free account and cannot host a running Gradio Space — so the interactive app runs locally from the repository's `app/` folder. The demo is a **Gradio web UI**. It is **not** a REST API: there are no REST endpoints, no base URL, and no JSON request/response API. This document specifies the interface that the UI will expose, and how the same prediction function can be called from Python code.
+> **Status: staged on Hugging Face Spaces.** The demo application and all its files, including the three model checkpoints, are staged at https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo. The Space hosts the demo in static form; the application is in the repository's `app/` folder. The demo is a **Gradio web UI**. It is **not** a REST API: there are no REST endpoints, no base URL, and no JSON request/response API. This document specifies the interface that the UI will expose, and how the same prediction function can be called from Python code.
 
 ---
 
