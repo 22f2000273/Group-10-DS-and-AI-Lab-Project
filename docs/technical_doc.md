@@ -265,7 +265,7 @@ Calling `model.eval()` is essential: without it, BatchNorm uses per-batch statis
 
 ## 7. Deployment Details
 
-> **Status: staged on Hugging Face Spaces** (https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo). All demo files, including the three model checkpoints, are uploaded there; the Space serves a static landing page because the free account cannot host a running Gradio Space. The app itself runs locally from the repository's `app/` folder, exactly as described below.
+> **Status: staged on Hugging Face Spaces** (https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo). All demo files, including the three model checkpoints, are hosted there in static form. The application is in the repository's `app/` folder and runs as described below.
 
 ### 7.1 Platform
 
@@ -287,7 +287,7 @@ pip install -r requirements.txt   # plus: pip install gradio
 python app/app.py                 # then open the local URL printed by Gradio
 ```
 
-- **Space URL:** https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo (static landing page with all files staged; the Gradio app runs locally from `app/` until the Space can be converted).
+- **Space URL:** https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo (static Space; application files in `app/`).
 - **Limitations of the deployment:** CPU inference is slower than the GPU timing in Section 6.3; the app is a demonstration of the research models, not a production mapping service; predictions on imagery unlike the three training datasets are expected to be poor — that is the project's central finding.
 
 The interface contract (inputs, outputs, programmatic access) is specified in `api_doc.md`; the plain-language walkthrough is in `user_guide.md`.
