@@ -1,0 +1,118 @@
+M6 DEPLOYMENT - PHASE 1 BUILD (report and STOP)
+===============================================
+Built under /home/bcilab/DSAI/repo/app/. No training, no evaluation, no numbers
+invented. Only app/ files were added/updated; src/, factor_exp/, training/,
+configs/ and docs/ were not touched.
+
+FILE-BY-FILE
+------------
+app/app.py (modified from the repo's placeholder scaffold "App placeholder")
+  Gradio app, all three parts in one Blocks page:
+  Part 1 - upload (gr.Image, PIL) or one of three bundled examples
+           (gr.Examples), model Radio whu/inria/mass/all (default whu),
+           threshold Slider 0.05-0.95 step 0.05 default 0.5; outputs binary
+           mask, overlay (red where buildings predicted), coverage %.
+           Non-512x512 inputs resampled to 512x512 with BILINEAR.
+  Part 2 - model=all runs the same image through all three models and shows
+           three labelled columns (mask + overlay + coverage) side by side.
+           Single/compare output groups toggle visibility on Radio change.
+  Part 3 - 3x3 tuned test-IoU table (seed 42), the one-line scenario-2 summary,
+           and the "demo scores nothing / IoU only from the evaluation pipeline"
+           note. Table values taken from
+           training/matrices/m4hpo/optimised_matrix.md and cross-checked against
+           the three runs/hpo/*/results.json files in Phase 0.
+  Inference: model loaded on demand from app/models/, one at a time (module
+  cache is cleared before each new model load) to respect the free CPU tier.
+  No hard-coded local paths: all assets resolved via Path(__file__).parent.
+  Entrypoint: demo.launch(server_name="0.0.0.0", server_port=7860).
+
+app/model.py (new)
+  Verbatim copy of src/models/model.py (build_model/UNet). Vendored because a
+  Hugging Face Space upload contains only the app/ folder; the import is
+  `from model import build_model`, so the Space is self-contained while the
+  inference code stays byte-identical to the repository's own implementation.
+
+app/models/ (new, 3 files, 119 MB each = 357 MB total)
+  whu_best.pt   <- runs/hpo/phase1_whu_lr3e4/best.pt   (seed 42, adamw 3e-4)
+  inria_best.pt <- runs/hpo/phase2_inria_sgd/best.pt   (seed 42, sgd 1e-2)
+  mass_best.pt  <- runs/hpo/phase1_mass_lr3e4/best.pt  (seed 42, adamw 3e-4)
+  NOTE: root .gitignore contains `*.pt`, so these are NOT added by `git add`.
+  Per the Phase 2 hand-over instructions they must be uploaded directly into
+  the Space's models/ folder (Dutt does this from his own HF account).
+
+app/examples/ (new, 3 files)
+  example_whu.png   <- WHU/test/images/whu_658_00.png      (~30% buildings)
+  example_inria.png <- Inria/test/images/inria_vienna3_15.png (~30% buildings)
+  example_mass.png  <- Mass/test/images/mass_23429020_15_00.png (~29% buildings)
+
+app/requirements.txt (new)
+  --extra-index-url https://download.pytorch.org/whl/cpu
+  torch==2.15.0+cpu
+  numpy==2.5.4
+  pillow==11.3.0
+  gradio==5.50.0
+  CPU torch wheel index verified reachable (torch 2.15.0+cpu available).
+  Versions are the ones used for local verification: server torch 2.15.0,
+  numpy 2.5.4, gradio installed and imported in a venv at 5.50.0, pillow
+  11.3.0 in that venv. Server Python is 3.14.4 (PEP 668 externally managed),
+  so local testing used a venv with --system-site-packages.
+
+app/README.md (new)
+  HF Space card with frontmatter (sdk: gradio, sdk_version: 5.50.0,
+  app_file: app.py), what the app is, the three tuned models and their
+  training settings, how to use it, the verified results-strip numbers with
+  their source files, the required one-line scenario-2 summary, and the
+  honest limits (free CPU slower than the 7.9 ms/tile GPU figure; imagery
+  unlike the three training datasets is expected to predict poorly).
+
+app/phase0_prep.txt (from Phase 0) and this file are the phase logs.
+
+Tracked scaffold app/pages/.gitkeep, app/static/.gitkeep,
+app/templates/.gitkeep were left untouched. A generated app/__pycache__ from
+the import smoke test was removed.
+
+EXACT INFERENCE FUNCTION SIGNATURE
+-----------------------------------
+def predict(image, model_name, threshold):
+    """Return (binary mask, overlay on input, coverage %) for one model."""
+Arguments:
+  image       : PIL.Image (gr.Image type="pil"), numpy RGB array, or file path
+  model_name  : "whu" | "inria" | "mass"
+  threshold   : float in [0.05, 0.95]
+Returns:
+  mask_img    : PIL.Image mode "L", 512x512, 0/255 binary (logits -> sigmoid
+                -> >= threshold)
+  overlay_img : PIL.Image mode "RGB", 512x512; predicted buildings tinted red
+  coverage    : float, percent of pixels predicted as building, 2 decimals
+
+Load sequence inside predict/_load_model (verified in Phase 0 on CPU):
+  state = torch.load(APP_DIR/models/{name}_best.pt,
+                     map_location="cpu", weights_only=False)
+  model = build_model("unet", pretrained=False)
+  model.load_state_dict(state["model"])
+  model.eval()
+  with torch.no_grad(): logits = model(x)   # x is 1x3x512x512 float in [0,1]
+
+VERIFICATION DONE IN PHASE 1
+----------------------------
+- app/app.py and app/model.py compile (py_compile).
+- Importing app builds the Gradio Blocks with 12 outputs (3 single + 9 compare)
+  and the predict signature is (image, model_name, threshold).
+- `grep '/home/bcilab' app/app.py app/model.py app/requirements.txt app/README.md`
+  returned nothing: no machine-specific paths inside the app.
+- Local import needed GRADIO_TEMP_DIR pointing at a writable directory because
+  this server's /tmp/gradio is owned by another user; that is a local test
+  detail only, nothing in the app hard-codes it.
+
+ISSUES / NOTES FOR PHASE 2
+--------------------------
+- The prompt's "1.6-2.3 points" summary line is prompt-specified wording; no
+  repo file contains that exact sentence (searched). The matrix numbers are
+  file-backed and verified; this is recorded in the README too.
+- Docs paths cited in the prompt differ from the repo (matrix actually at
+  training/matrices/m4hpo/optimised_matrix.md; no docs/technical_doc.md).
+- gradio was not on the server; installed 5.50.0 in a test venv for pinning.
+  Phase 2 must run the app locally, time CPU inference, take two screenshots,
+  add matplotlib+scipy to the root requirements.txt, and confirm pytest passes.
+
+STOP after Phase 1 as instructed by the prompt.

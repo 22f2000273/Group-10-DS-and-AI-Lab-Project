@@ -1,0 +1,110 @@
+M6 DEPLOYMENT - PHASE 0 PREPARATION (report and STOP)
+=====================================================
+Repo: /home/bcilab/DSAI/repo
+Data view: /home/bcilab/DSAI/data_view
+Decision from prompt: Hugging Face Space, Gradio, free CPU tier.
+
+1. THREE TUNED SEED-42 CHECKPOINTS (from training/factor_isolation/models.json)
+--------------------------------------------------------------------------------
+All three files exist. Sizes are 124232223 bytes (~119 MB) each, ~357 MB total.
+
+  whu   : /home/bcilab/DSAI/repo/runs/hpo/phase1_whu_lr3e4/best.pt
+           config: runs/hpo/phase1_whu_lr3e4/config.json
+           arch=unet, optimizer=adamw, lr=3e-4, wd=1e-4, seed=42
+           best_val_iou=0.9014 (results.json: 0.9013818716355085)
+
+  inria : /home/bcilab/DSAI/repo/runs/hpo/phase2_inria_sgd/best.pt
+           config: runs/hpo/phase2_inria_sgd/config.json
+           arch=unet, optimizer=sgd, lr=1e-2, momentum=0.9, wd=1e-4, seed=42
+           best_val_iou=0.7539 (results.json: 0.7539314797232536)
+
+  mass  : /home/bcilab/DSAI/repo/runs/hpo/phase1_mass_lr3e4/best.pt
+           config: runs/hpo/phase1_mass_lr3e4/config.json
+           arch=unet, optimizer=adamw, lr=3e-4, wd=1e-4, seed=42
+           best_val_iou=0.6656 (results.json: 0.6655622902127454)
+
+Each checkpoint is a dict with keys: model, epoch, val_iou. Weight key = "model".
+
+2. LOAD SEQUENCE CONFIRMED (src/models/model.py + factor_exp/common.py)
+-----------------------------------------------------------------------
+  cfg = json.loads(Path(config_path).read_text())
+  model = build_model(cfg.get("arch", "unet"), pretrained=False)   # UNet, logits out
+  state = torch.load(checkpoint, map_location="cpu", weights_only=False)
+  model.load_state_dict(state["model"])
+  model.eval()          # MANDATORY - BatchNorm; demo masks otherwise wrong
+
+For the CPU-only Space: omit common.py's `.cuda()` line entirely. Load one model at
+a time (on demand) to keep free-tier memory low; keep all three files in app/models/.
+Input tensor: 1x3x512x512 float in [0,1] (image/255, no ImageNet normalisation for
+'unet'); output 1x1x512x512 raw logits -> sigmoid -> threshold slider value.
+
+CPU verification run on the server (CUDA_VISIBLE_DEVICES=""):
+  - all 3 checkpoints loaded on CPU, state["model"] applied, model.eval() accepted
+  - smoke forward on whu_658_00.png: input (1,3,512,512), logits (1,1,512,512),
+    coverage@0.5 = 0.3022 (sensible, non-trivial)
+
+3. THREE EXAMPLE TILES (test split, buildings present; ~30% building coverage)
+-----------------------------------------------------------------------------
+  whu   : /home/bcilab/DSAI/data_view/WHU/test/images/whu_658_00.png
+           mask coverage 0.300; partner mask exists:
+           /home/bcilab/DSAI/data_view/WHU/test/masks/whu_658_00.png
+
+  inria : /home/bcilab/DSAI/data_view/Inria/test/images/inria_vienna3_15.png
+           mask coverage 0.300; partner mask exists:
+           /home/bcilab/DSAI/data_view/Inria/test/masks/inria_vienna3_15.png
+
+  mass  : /home/bcilab/DSAI/data_view/Mass/test/images/mass_23429020_15_00.png
+           mask coverage 0.288; partner mask exists:
+           /home/bcilab/DSAI/data_view/Mass/test/masks/mass_23429020_15_00.png
+
+Only these 3 tiles are to be bundled (copied into app/examples/ in Phase 1) as
+example_whu.png, example_inria.png, example_mass.png. No full test sets.
+The demo itself never reads masks - the masks were used only to pick examples
+that visibly contain buildings.
+
+4. INSTALLED VERSIONS / MISSING ITEMS ON SERVER
+----------------------------------------------
+  torch      : 2.15.0+cu132 (CUDA available on server; app still must use CPU wheel)
+  numpy      : 2.5.4
+  pillow     : 12.1.1
+  matplotlib : 3.11.2
+  scipy      : 1.18.1
+  pandas     : 3.1.0
+  segmentation-models-pytorch : 0.6.0
+  gradio     : NOT INSTALLED (import fails: ModuleNotFoundError). Must be added to
+               app/requirements.txt; pin the version used for local testing.
+               CPU torch wheel index reachable: https://download.pytorch.org/whl/cpu
+               offers torch 2.15.0+cpu - use it in app/requirements.txt so the
+               Space build stays light.
+
+  Documented discrepancies (report, not blockers):
+   - Prompt cites training/hpo/matrices/optimised_matrix.md; actual file in repo is
+     training/matrices/m4hpo/optimised_matrix.md. Numbers match the prompt exactly.
+   - Prompt cites docs/technical_doc.md and docs/api_doc.md; the repo's docs/ folder
+     currently contains only Milestone 1-4 reports (no technical_doc.md/api_doc.md/
+     user_guide.md). No number in the app will rely on those files.
+
+5. TUNED TRANSFER MATRIX - VERIFIED AGAINST REPO FILES
+-------------------------------------------------------
+Source files: training/matrices/m4hpo/optimised_matrix.md and each
+runs/hpo/phase{1,2}_*/results.json (test.<ds>.iou). All values match the prompt,
+so no STOP condition. IoU, seed 42 (rows = trained on, columns = tested on):
+
+  | Trained on \ Tested on | WHU    | Inria  | Massachusetts |
+  |------------------------|--------|--------|---------------|
+  | WHU                    | 0.8783 | 0.4022 | 0.3698        |
+  | Inria                  | 0.7313 | 0.7394 | 0.3083        |
+  | Massachusetts          | 0.5670 | 0.1952 | 0.6866        |
+
+The old Protocol A matrix (WHU->WHU 0.8624) will NOT be used anywhere in the app.
+
+6. MISSING / BLOCKERS
+---------------------
+No checkpoint missing. No example tile missing. All numbers traceable to repo files.
+Only gap found: gradio not installed on the server (to be handled in Phase 1 by
+pinning it in app/requirements.txt and testing locally). Prompt says STOP after
+Phase 0; no app code was written, only this file.
+
+HF TOKEN CHECK (per user request): token resolves to HuggingFace account "dutts"
+(bhawani dutt), fine-grained token role, scope includes repo write/create for that
+user. Consistent with the prompt: only Dutt can create the Space from his account.

@@ -1,0 +1,140 @@
+M6 DEPLOYMENT - PHASE 2 LOCAL TEST AND HAND-OVER (report and STOP)
+==================================================================
+Nothing in this phase created a Hugging Face Space. The Space is NOT live.
+Only Dutt can create it from his own Hugging Face account (the token checked
+earlier resolves to user "dutts" / bhawani dutt). This file is the hand-over.
+
+FULL FILE LIST OF app/ (sizes in bytes)
+---------------------------------------
+app/app.py                              7,003
+app/README.md                           2,805         (HF Space card)
+app/requirements.txt                      116         (CPU deps, pinned)
+app/model.py                            4,614         (copy of src/models/model.py)
+app/models/whu_best.pt            124,232,223         (seed 42, adamw 3e-4)
+app/models/inria_best.pt          124,232,223         (seed 42, sgd 1e-2)
+app/models/mass_best.pt           124,232,223         (seed 42, adamw 3e-4)
+app/examples/example_whu.png        552,616
+app/examples/example_inria.png      445,345
+app/examples/example_mass.png       607,667
+app/screenshots/single_model.png    813,064
+app/screenshots/compare_all.png     966,442
+app/phase0_prep.txt                   5,929
+app/phase1_build.txt                  6,273
+app/pages/.gitkeep                        0          (pre-existing scaffold, kept)
+app/static/.gitkeep                       0          (pre-existing scaffold, kept)
+app/templates/.gitkeep                    0          (pre-existing scaffold, kept)
+Total app/ size: 359 MB (357 MB of it is the three checkpoints).
+Generated __pycache__ was removed after testing.
+
+LOCAL TEST RESULTS
+------------------
+Environment: server Python 3.14.4 (PEP 668 externally managed); torch 2.15.0
+with CUDA forced off via CUDA_VISIBLE_DEVICES="" so all inference was CPU;
+gradio 5.50.0, numpy 2.5.4, pillow 11.3.0 in a test venv created with
+--system-site-packages. App launched with `python app/app.py` on 0.0.0.0:7860.
+Local-only setting GRADIO_TEMP_DIR was used because this server's /tmp/gradio is
+owned by another user; nothing in the app hard-codes that path.
+
+All nine single-model combinations (threshold 0.5), timing per call:
+  whu   on whu   0.622 s  coverage 30.22%
+  whu   on inria 0.366 s  coverage 31.35%
+  whu   on mass  0.353 s  coverage 14.49%
+  inria on whu   0.541 s  coverage 32.02%
+  inria on inria 0.355 s  coverage 34.63%
+  inria on mass  0.352 s  coverage 18.33%
+  mass  on whu   0.503 s  coverage 52.49%
+  mass  on inria 0.340 s  coverage  1.82%
+  mass  on mass  0.356 s  coverage 31.14%
+Every result was a 512x512 mask + 512x512 RGB overlay, coverage in [0,100].
+
+Compare-all mode through the actual UI handler run() on each tile:
+  whu   1.531 s  coverages 30.22% / 32.02% / 52.49%
+  inria 1.543 s  coverages 31.35% / 34.63% /  1.82%
+  mass  1.511 s  coverages 14.49% / 18.33% / 31.14%
+Each returned 12 outputs (3 single + 9 compare); non-selected group is blank.
+
+Threshold sweep (whu model, whu tile), showing masks change sensibly:
+  0.30 -> coverage 31.02% (81,306 mask pixels)
+  0.50 -> coverage 30.22% (79,213 mask pixels)
+  0.70 -> coverage 29.36% (76,972 mask pixels)
+Coverage decreases monotonically as the threshold rises, as expected.
+
+Screenshots (taken from the live Gradio UI with Playwright + system Chrome,
+1500x1100 viewport, full page, after clicking an example and Run):
+  app/screenshots/single_model.png  - whu model on the WHU example, mask +
+    overlay + 30.22% coverage and the results strip. Verified visually.
+  app/screenshots/compare_all.png   - all three models on the WHU example,
+    three side-by-side labelled masks/overlays with 30.22% / 32.02% / 52.49%.
+    Verified visually. These also fill the screenshot TODO in docs/user_guide.md
+    for later, but docs/ was NOT modified (forbidden by the prompt).
+
+Repository requirements fix:
+  Root requirements.txt now includes matplotlib==3.11.2 and scipy==1.18.1
+  (the versions already installed on the server), in addition to the existing
+  torch/torchvision/numpy/pillow/pandas/pytest/segmentation-models-pytorch.
+  Verification: `python3 -m pytest -q tests` -> 24 passed in 2.38s.
+
+PROBLEMS FOUND AND FIXED
+------------------------
+1. Compare-all layout wrapped to 2 columns + 1 below at 1500px, while the
+   prompt requires three masks side by side. Fixed by adding COMPARE_CSS
+   (.compare-row { flex-wrap: nowrap !important; } and equal flex children)
+   to app/app.py and elem_classes=["compare-row"] on that Row. Screenshot was
+   re-captured and now shows all three columns in one row.
+2. gradio was not installed on the server; installed 5.50.0 in a test venv and
+   pinned that version in app/requirements.txt (and sdk_version in README).
+3. This server's /tmp/gradio is owned by another user, causing an import-time
+   PermissionError; local testing used a writable GRADIO_TEMP_DIR. No app code
+   contains that path.
+4. Root .gitignore contains `*.pt`, so `git add app/` will NOT stage the three
+   checkpoints. They must be uploaded directly into the Space's models/ folder
+   (see deploy steps). No .gitignore modification was made, per the prompt.
+5. Prompt-referenced paths differ from the repo: the matrix actually lives at
+   training/matrices/m4hpo/optimised_matrix.md and there is no
+   docs/technical_doc.md. Numbers were verified against that matrix and the
+   three runs/hpo/*/results.json files; no invented numbers in the app.
+6. The prompt's "1.6-2.3 points" one-line summary is prompt-specified wording;
+   no repo file contains that exact sentence. The matrix values are file-backed.
+
+EXACT STEPS FOR DUTT TO DEPLOY (do not do this from the agent)
+--------------------------------------------------------------
+1. Log in to Hugging Face as "dutts" (the account the supplied token belongs to).
+2. From the Hugging Face homepage, create a new Space: owner "dutts", SDK
+   "Gradio", hardware "CPU free tier", public visibility. Pick any short name
+   (e.g. dsai-m6-transfer-demo). Do NOT reuse a different account.
+3. Upload the CONTENTS of app/ to the Space root, so the Space has app.py at
+   its root plus model.py, requirements.txt, README.md, models/, examples/
+   and (optionally) screenshots/ and the two phase logs. The three .pt files
+   must be included: either drag them into the web file upload, or clone the
+   Space and copy them in, e.g.:
+     git clone https://huggingface.co/spaces/dutts/<space-name>
+     cp -r /path/to/repo/app/. <space-name>/
+     cd <space-name>
+     git add -A          # use: git add -f models/*.pt  if they are ignored
+     git commit -m "Upload M6 Gradio demo"
+     git push
+   (In the Space repo there is no *.pt ignore rule unless one is added, so the
+   checkpoints should be added normally; -f is only a fallback.)
+4. Wait for the build to finish. The Space page shows "Building" then "Running".
+   The app needs ~357 MB of checkpoint files plus CPU torch, so first boot is
+   not instant.
+5. Open the live URL from the Space's "App" tab. Test one single-model run and
+   one "all" run with a bundled example.
+
+IF THE BUILD FAILS
+------------------
+- Where the log is: on the Space page, open the "Logs" tab (build/runtime logs)
+  and the "Build" tab for the failing step. Read the first error line there.
+- Most likely cause 1 - torch install: app/requirements.txt pins
+  torch==2.15.0+cpu with `--extra-index-url https://download.pytorch.org/whl/cpu`.
+  If that index is unreachable or the +cpu wheel is unavailable for the
+  Space's Python version, the build fails at pip install. Fix by confirming the
+  index/version in the log, adjusting the pin or the SDK Python version, then
+  re-push. Do NOT swap in a CUDA wheel on the CPU tier.
+- Most likely cause 2 - checkpoint size: the three files are ~119 MB each
+  (357 MB total). If the upload is truncated or the repo/Space size limit is
+  hit, re-upload models/*.pt (git LFS may be needed). Verify each file is
+  124232223 bytes in the Space before rebuilding. Do NOT substitute randomly
+  initialised weights.
+
+STOP after Phase 2 as instructed. No Space was created; no live URL is claimed.
