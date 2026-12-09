@@ -1,6 +1,6 @@
 # Interface Documentation — Demo Application
 
-> **Status: planned, not yet deployed.** The demo is a **Gradio web UI** on Hugging Face Spaces. It is **not** a REST API: there are no REST endpoints, no base URL, and no JSON request/response API. This document specifies the interface that the UI will expose, and how the same prediction function can be called from Python code.
+> **Status: staged on Hugging Face Spaces.** The demo application and all its files, including the three model checkpoints, are staged at https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo. The Space currently serves a static landing page — the account is a free account and cannot host a running Gradio Space — so the interactive app runs locally from the repository's `app/` folder. The demo is a **Gradio web UI**. It is **not** a REST API: there are no REST endpoints, no base URL, and no JSON request/response API. This document specifies the interface that the UI will expose, and how the same prediction function can be called from Python code.
 
 ---
 
@@ -10,7 +10,7 @@
 |---|---|
 | Type | Gradio web application (browser UI) |
 | Platform | Hugging Face Spaces |
-| URL | TODO — to be added after deployment |
+| URL | https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo |
 | Authentication | None (public demo) |
 | Underlying function | The inference pipeline of `technical_doc.md`, Section 6 (`build_model` + checkpoint, sigmoid, threshold) |
 
@@ -42,7 +42,7 @@ Gradio applications can be called from Python with the `gradio_client` package. 
 # pip install gradio_client
 from gradio_client import Client, handle_file
 
-client = Client("TODO-space-name")          # placeholder until deployment
+client = Client("dutts/dsai-m6-transfer-demo")  # once the Space runs the Gradio app
 result = client.predict(
     handle_file("my_tile.png"),             # input 1: image
     "all",                                  # input 2: model choice
