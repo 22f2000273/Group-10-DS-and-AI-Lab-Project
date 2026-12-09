@@ -28,4 +28,4 @@ The datasets are **not** redistributed in this repository; only preparation code
 
 ## 4. Software
 
-The implementation uses PyTorch and torchvision (BSD-style licences), NumPy, pandas, Pillow, Matplotlib, SciPy, and pytest, each under its own open-source licence; `segmentation-models-pytorch` (MIT) is used only for the supplementary encoder variant. The planned demo uses Gradio (Apache-2.0) hosted on Hugging Face Spaces.
+The implementation uses PyTorch and torchvision (BSD-style licences), NumPy, pandas, Pillow, Matplotlib, SciPy, and pytest, each under its own open-source licence; `segmentation-models-pytorch` (MIT) is used only for the supplementary encoder variant. The demo uses Gradio (Apache-2.0), staged on Hugging Face Spaces.
