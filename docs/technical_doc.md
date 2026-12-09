@@ -29,7 +29,7 @@ The code imports the following packages:
 | `pytest` | Test suite in `tests/` |
 | `segmentation-models-pytorch` | Optional — only for the supplementary ResNet-34 encoder variant (`--arch smp_unet`) |
 
-> **TODO (known gap):** the repository's `requirements.txt` currently lists `torch, torchvision, numpy, pillow, pandas, pytest, segmentation-models-pytorch`. It does not yet list `matplotlib` and `scipy`, which `factor_exp/` imports. Add them to `requirements.txt` before submission.
+> **TODO (known gap):** the repository's `requirements.txt` currently lists `torch, torchvision, numpy, pillow, pandas, pytest, segmentation-models-pytorch`. An earlier version of this document flagged that `matplotlib` and `scipy` were missing from it; both have since been added, so the file is complete for the code in this repository.
 
 ### 1.3 Install
 
@@ -265,9 +265,9 @@ Calling `model.eval()` is essential: without it, BatchNorm uses per-batch statis
 
 ## 7. Deployment Details
 
-> **Status: planned, not yet deployed.** Nothing in this section describes a live system. The live URL will be added here after deployment.
+> **Status: staged on Hugging Face Spaces** (https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo). All demo files, including the three model checkpoints, are uploaded there; the Space serves a static landing page because the free account cannot host a running Gradio Space. The app itself runs locally from the repository's `app/` folder, exactly as described below.
 
-### 7.1 Planned platform
+### 7.1 Platform
 
 - **Platform:** Hugging Face Spaces, using the free CPU tier.
 - **Framework:** Gradio (a Python UI over the same inference function as Section 6.2).
@@ -287,8 +287,8 @@ pip install -r requirements.txt   # plus: pip install gradio
 python app/app.py                 # then open the local URL printed by Gradio
 ```
 
-- **Live URL:** TODO — to be added after deployment to Hugging Face Spaces.
-- **Limitations of the planned deployment:** CPU inference is slower than the GPU timing in Section 6.3; the app is a demonstration of the research models, not a production mapping service; predictions on imagery unlike the three training datasets are expected to be poor — that is the project's central finding.
+- **Space URL:** https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo (static landing page with all files staged; the Gradio app runs locally from `app/` until the Space can be converted).
+- **Limitations of the deployment:** CPU inference is slower than the GPU timing in Section 6.3; the app is a demonstration of the research models, not a production mapping service; predictions on imagery unlike the three training datasets are expected to be poor — that is the project's central finding.
 
 The interface contract (inputs, outputs, programmatic access) is specified in `api_doc.md`; the plain-language walkthrough is in `user_guide.md`.
 
@@ -314,7 +314,7 @@ This is research code, not a production service; there is no uptime monitoring. 
 - **Test suite:** `tests/` contains 24 pytest tests, including tests of the factor-isolation code.
 - **Run logs:** every phase and test writes a log next to its results (`training/factor_isolation/*.txt`, `training/extra_tests/*_run.log`), including crashes — the failed first extra-test run is documented in the repository history, not deleted.
 - **Numerical safeguards:** metrics accumulate integer confusion counts over the full test split (no per-tile averaging); bootstrap intervals are computed over source-image clusters; the Massachusetts test set's small size (40 tiles, 10 clusters) is flagged wherever its numbers are used.
-- **Demo (planned):** the Gradio app will validate uploads (image type and size), resample non-512 × 512 inputs to the model's input size, and surface load errors in the UI rather than failing silently.
+- **Demo:** the Gradio app validates uploads (image type and size), resample non-512 × 512 inputs to the model's input size, and surface load errors in the UI rather than failing silently.
 
 ---
 
@@ -324,7 +324,7 @@ Goal: a reviewer starting from a fresh clone can regenerate the reported key res
 
 | Item | Where / how | Status |
 |---|---|---|
-| Clone and set up environment | Section 1.3 of this document; `requirements.txt` | Available (see the `matplotlib`/`scipy` TODO in Section 1.2) |
+| Clone and set up environment | Section 1.3 of this document; `requirements.txt` | Available |
 | Dataset download | Source URLs in Section 2.1 and `licenses.md` | Available |
 | Dataset preparation | `src/data/check_data.py`, `src/data/dataset.py`; procedure in Section 2.2 | Available |
 | Configurations | `configs/model.yaml`, `configs/train.yaml`, `configs/inference.yaml`, `configs/factors.yaml` | In repository |
