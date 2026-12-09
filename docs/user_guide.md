@@ -1,6 +1,6 @@
 # User Guide — Rooftop Detection Demo
 
-> **Status: the demo files are staged on Hugging Face Spaces: https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo.** That page is currently a static landing page (the free account cannot host a running Gradio app), so to try the demo, run the app locally from the repository's `app/` folder — this guide describes exactly what you will see.
+> **Status: the demo files are staged on Hugging Face Spaces: https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo.** The Space hosts the demo in static form. To run the demo, use the application in the repository's `app/` folder — this guide describes exactly what you will see.
 
 ---
 
