@@ -15,6 +15,9 @@ The work has three completed parts: **M4** (original common-settings runs), **M4
 
 ## Demo (Milestone 6)
 
+**Model checkpoints:** the nine final-model checkpoints (3 datasets × seeds 42/43/44, `.pt` files) are hosted on Hugging Face with the demo: https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo (`models/` folder). Code, training logs and results are in this repository.
+
+
 The three tuned models can be tried in a Gradio demo: upload an aerial tile (or use a bundled example) and see the predicted rooftop mask from each model — or all three side by side, with a threshold slider. The demo files, including the three model checkpoints, are staged on Hugging Face Spaces: https://huggingface.co/spaces/dutts/dsai-m6-transfer-demo. The Space hosts the demo in static form; the application is in the `app/` folder of this repository (see `app/README.md`).
 
 ## Objectives
